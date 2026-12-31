@@ -2,6 +2,9 @@
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ডিউটি খাতা</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e58">
+<link rel="icon" href="icon-192.png">
 <meta name="claude:search" content="২৬ থেকে ২৫ তারিখের মাস ধরে দিন ও রাতের শিফট, ওভারটাইম আর ছুটির হিসাব রাখার খাতা। প্রতিটি দিনে রং, নোট ও ডিউটি বদলানো যায়।">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -695,4 +698,5 @@ review();
     }else{clearTimeout(slow);local('তথ্য শুধু এই ডিভাইসে থাকবে।')}
   }catch(x){clearTimeout(slow);local('তথ্য শুধু এই ডিভাইসে থাকবে।')}
 })();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>

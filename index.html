@@ -65,22 +65,31 @@ header h1 span:last-child::before,header h1 span:last-child::after{content:"";wi
 header button{position:absolute;top:14px;right:14px;padding:2px 7px;font-size:.95rem}
 #cover{display:block;width:100%;height:auto;border-radius:22px;margin-bottom:8px;box-shadow:0 8px 20px #0003}
 details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+body.home #back,body.home #title,body.home #msg,body.home #total,body.home #pay,body.home #appr,body.home #list,body.home #nav,body.home #report,body.home #adm,body.home #sharebox{display:none!important}
+body:not(.home) #cover,body:not(.home) header,body:not(.home) .tabs,body:not(.sharing) #sharebox{display:none!important}
+body.sharing #total,body.sharing #pay,body.sharing #appr,body.sharing #list,body.sharing #nav,body.sharing #report,body.sharing #adm,body.sharing #msg{display:none!important}
+#back{margin-bottom:8px;font-weight:600}
+#top{background:var(--a1);color:#fff;font-weight:700;font-size:1.2rem;padding:10px 14px;margin:-12px -12px 0}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 8px;background:var(--card);margin:0 -12px;padding:12px 8px 28px}
+#crumb{grid-column:1/-1;color:var(--mute);border-bottom:1px solid var(--line);padding:0 6px 8px}
+.mods button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:8px 2px;color:var(--acc);font-weight:600;font-size:.9rem;line-height:1.3;text-align:center;box-shadow:none}
+.mods button:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.mods svg{width:48px;height:48px;fill:currentColor}
+body:not(.home) #top,body:not(.home) .mods{display:none!important}
+@media(min-width:900px){
+main{max-width:none;padding:24px 40px}
+#top{margin:-24px -40px 0;padding:12px 40px}
+.mods{grid-template-columns:repeat(6,1fr);margin:0 -40px;padding:20px 40px 40px;min-height:calc(100vh - 56px);align-content:start}
+.mods svg{width:64px;height:64px}
+.mods button{font-size:1rem}
+#list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
+#sum{grid-template-columns:repeat(7,1fr)}
+}
 </style></head><body><main>
-<svg id="cover" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-label="কভার ছবি: ভোরের আকাশ, কারখানা, ঘড়ি ও ক্যালেন্ডার">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123b5c"/><stop offset=".55" stop-color="#2f8f8b"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs>
-<rect width="640" height="250" fill="url(#sky)"/><circle cx="320" cy="190" r="80" fill="#ffe3a3" opacity=".35"/><circle cx="320" cy="190" r="52" fill="#ffd36b"/>
-<g fill="#fff" opacity=".8"><circle cx="60" cy="34" r="2"/><circle cx="150" cy="58" r="1.5"/><circle cx="248" cy="28" r="2"/><circle cx="410" cy="44" r="1.5"/><circle cx="590" cy="30" r="2"/></g>
-<path d="M0 205Q110 160 230 200T460 195T640 180V250H0Z" fill="#1f6f62"/>
-<g fill="#0f3f3a"><path d="M20 225V165l34 20v-20l34 20v-20l34 20v40Z"/><rect x="128" y="128" width="16" height="97"/><rect x="152" y="145" width="14" height="80"/><rect x="500" y="150" width="46" height="75"/><rect x="552" y="120" width="54" height="105"/></g>
-<path fill="#ffd36b" d="M34 196h12v10H34zM62 196h12v10H62zM90 196h12v10H90zM510 162h9v10h-9zM527 162h9v10h-9zM510 184h9v10h-9zM564 136h11v12h-11zM584 136h11v12h-11zM564 162h11v12h-11zM584 188h11v12h-11z"/>
-<path d="M0 232Q160 208 320 228T640 222V250H0Z" fill="#0b2e2a"/>
-<g transform="translate(205 96)"><circle r="50" fill="#fff" stroke="#f6d58a" stroke-width="7"/><g fill="none" stroke="#123b5c" stroke-linecap="round" stroke-width="4"><path d="M0-40v7M0 40v-7M-40 0h7M40 0h-7"/><path d="M0 0L-18-14M0 0L22-22" stroke-width="6"/></g><circle r="5" fill="#e8734a"/></g>
-<g transform="translate(382 48) rotate(5 45 48)"><rect width="96" height="98" rx="12" fill="#fff"/><path d="M0 28V12Q0 0 12 0H84Q96 0 96 12V28Z" fill="#e8734a"/><path d="M24-7V10M72-7V10" stroke="#123b5c" stroke-width="6" stroke-linecap="round"/><path fill="none" stroke="#2f8f8b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M13 48l6 6 11-12M41 48l6 6 11-12M69 48l6 6 11-12M13 75l6 6 11-12M41 75l6 6 11-12"/></g>
-</svg>
-<header><h1><span>অ্যাটেনডেন্স</span><span>রিপোর্ট</span></h1><button id="set" aria-label="সেটিংস" title="সেটিংস">⚙️</button></header><div id="adm" class="box" hidden></div>
-<div class="bar tabs"><button id="t4" class="go">📊 ওভারটাইম ও ছুটির সামারি</button><button id="t1">🗓️ হাজিরা এন্ট্রি</button><button id="t2">✅ ফার্স্ট অ্যাপ্রুভ</button><button id="t3">🏁 ফাইনাল অ্যাপ্রুভ</button><button id="share">📤 রিপোর্ট শেয়ার করুন</button></div>
+<div id="top">ডিউটি খাতা</div><nav class="mods"><div id="crumb">🏠 <span>হোম</span> / <span>মডিউল</span></div><button type="button" id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>হাজিরা এন্ট্রি</span></button><button type="button" id="t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10H11zM14 2v8h8a8 8 0 0 0-8-8z"/></svg><span>ওভারটাইম ও ছুটি</span></button><button type="button" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="var(--bg)" stroke-width="2.5"/></svg><span>ফার্স্ট অ্যাপ্রুভ</span></button><button type="button" id="t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z"/><path d="M12 8v8M5 16v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>ফাইনাল অ্যাপ্রুভ</span></button><button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3.5"/><circle cx="6" cy="12" r="3.5"/><circle cx="18" cy="19" r="3.5"/><path d="M6 12l12-7M6 12l12 7" stroke="currentColor" stroke-width="2"/></svg><span>রিপোর্ট শেয়ার</span></button><button type="button" id="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5M4 4l4 4M16 16l4 4M20 4l-4 4M8 16l-4 4" stroke="currentColor" stroke-width="3"/></svg><span>সেটিংস ও ব্যাকআপ</span></button></nav><button id="back" type="button">‹ ফিরে যান</button><div id="adm" class="box" hidden></div>
+
 <div class="bar" id="nav" hidden><button id="prev">‹ আগের</button><span><select id="mon" aria-label="মাস"></select> <select id="yr" aria-label="বছর"></select></span><button id="next">পরের ›</button></div>
-<p id="title" style="text-align:center;margin:4px 0"></p><p id="msg">তথ্য আনা হচ্ছে…</p><div id="total" hidden></div><div id="pay" hidden></div><div id="appr" hidden></div><div id="list"></div>
+<p id="title" style="text-align:center;margin:4px 0"></p><p id="msg">তথ্য আনা হচ্ছে…</p><div id="total" hidden></div><div id="pay" hidden></div><div id="appr" hidden></div><div id="list"></div><div id="sharebox" class="box"></div>
 <section id="report" hidden><div id="sum"></div><div id="leaves" class="box"></div><table><thead><tr><th>তারিখ</th><th>ইন</th><th>আউট</th><th>OT</th></tr></thead><tbody id="rows"></tbody></table></section>
 <dialog id="dlg"><form method="dialog" id="f"><h3 id="dh"></h3><div id="body"></div>
 <div class="bar"><button value="x" formnovalidate>বাতিল</button><button class="go" value="ok">সেভ করুন</button></div></form></dialog>
@@ -114,7 +123,7 @@ const EN={
 'থিমের রং':'Theme colour','সবুজ':'Green','নীল':'Blue','বেগুনি':'Purple','কমলা':'Orange','গোলাপি':'Pink','আলো':'Display mode','ফোনের মতো (অটো)':'Same as phone (auto)','দিনের (সাদা)':'Light','রাতের (কালো)':'Dark','অফডে, OT ও বেতন শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।':'Only the final approver can change off day, OT and salary.',
 'রিপোর্ট কপি হয়েছে। এখন WhatsApp-এ পেস্ট করুন।':'Report copied. Paste it into WhatsApp.','লেখাটি কপি করুন':'Copy the text',
 'অনলাইন তথ্য আনা যায়নি। এখন লিখলে শুধু এই ডিভাইসে থাকবে।':'Could not load online data. Entries will stay on this device only.','এখানে লিখলে সেভ থাকবে না। অ্যাপের লিংক থেকে খুলুন।':'Entries here will not be saved. Open from the app link.','তথ্য শুধু এই ফোনে থাকবে।':'Data stays on this phone only.','তথ্য শুধু এই ডিভাইসে থাকবে।':'Data stays on this device only.','ইন ও আউট ঘরে সময় দিন, অন্য তথ্যের জন্য তারিখে চাপ দিন।':'Enter in and out times; tap a date for more.',
-'কভার ছবি: ভোরের আকাশ, কারখানা, ঘড়ি ও ক্যালেন্ডার':'Cover picture: dawn sky, factory, clock and calendar','ঘণ্টা':'hours','ডিউটি':'duty','WhatsApp-এ পাঠান':'Send on WhatsApp','লিংক কপি করুন':'Copy link','কপি হয়েছে।':'Copied.','লেখায় চেপে ধরে কপি করুন।':'Press and hold the text to copy it.',
+'কভার ছবি: ভোরের আকাশ, কারখানা, ঘড়ি ও ক্যালেন্ডার':'Cover picture: dawn sky, factory, clock and calendar','ঘণ্টা':'hours','ডিউটি':'duty','ফিরে যান':'Back','ডিউটি খাতা':'Duty Khata','হোম':'Home','মডিউল':'Modules','ওভারটাইম ও ছুটি':'Overtime & Leave','রিপোর্ট শেয়ার':'Share Report','সেটিংস ও ব্যাকআপ':'Settings & Backup','অন্য অ্যাপে শেয়ার করুন':'Share with another app','WhatsApp-এ পাঠান':'Send on WhatsApp','লিংক কপি করুন':'Copy link','কপি হয়েছে।':'Copied.','লেখায় চেপে ধরে কপি করুন।':'Press and hold the text to copy it.',
 'ডাটা ব্যাকআপ':'Data backup','ব্যাকআপ নিন':'Download backup','ব্যাকআপ ফিরিয়ে আনুন':'Restore backup','ব্যাকআপ ডাউনলোড হয়েছে।':'Backup downloaded.','ব্যাকআপ ফিরিয়ে আনা হয়েছে।':'Backup restored.','এই ফাইলটি সঠিক ব্যাকআপ নয়।':'This file is not a valid backup.','এখনকার সব ডাটা বদলে যাবে। চালিয়ে যাবেন?':'All current data will be replaced. Continue?','ফিরিয়ে আনতে আগে ফাইনাল অনুমোদনকারী মোড চালু করুন।':'Turn on final approver mode first to restore.',
 'বেতন দেখান':'Show salary','বেতন লুকান':'Hide salary','দেখান / লুকান':'Show / hide',
 'অন্য ফোন থেকে অ্যাপ্রুভ':'Approve from another phone','অ্যাপ্রুভের লিংক পাঠান':'Send approval link','অনুমোদন কোড এখানে পেস্ট করুন':'Paste the approval code here','কোড যাচাই করুন':'Check code',
@@ -253,7 +262,7 @@ function adminTools(box){
 }
 function drawPay(){
   const s=S(),st=status(),box=el('div',null,'box');
-  $('t2').textContent='✅ '+(st.first?'✔ ':'')+'ফার্স্ট অ্যাপ্রুভ';$('t3').textContent='🏁 '+(st.final?'✔ ':'')+'ফাইনাল অ্যাপ্রুভ';
+  $('t2').lastElementChild.textContent=(st.first?'✔ ':'')+'ফার্স্ট অ্যাপ্রুভ';$('t3').lastElementChild.textContent=(st.final?'✔ ':'')+'ফাইনাল অ্যাপ্রুভ';
   box.append(el('h2','চূড়ান্ত বেতনের হিসাব'));
   const eye=el('button',shown?'🙈 বেতন লুকান':'👁 বেতন দেখান');eye.type='button';eye.onclick=()=>{shown=!shown;drawPay()};box.append(eye);
   const line=(l,v,c)=>{const r=el('div',null,'row'+(c?' '+c:''));r.append(el('span',l),el('span',v));box.append(r)};
@@ -353,7 +362,9 @@ function panel(text,copyLabel){
   wa.style.cssText='display:block;text-align:center;background:#1a7f45;color:#fff;padding:10px;border-radius:10px;text-decoration:none;margin-top:6px';
   const c=el('button',copyLabel);c.type='button';
   c.onclick=async()=>{try{await navigator.clipboard.writeText(text);note.textContent='কপি হয়েছে।'}catch(x){t.focus();t.select();note.textContent=document.execCommand('copy')?'কপি হয়েছে।':'লেখায় চেপে ধরে কপি করুন।'}};
-  box.append(t,wa,c,note);return box;
+  box.append(t,wa,c,note);
+  if(navigator.share){const o=el('button','অন্য অ্যাপে শেয়ার করুন');o.type='button';o.onclick=()=>navigator.share({text}).catch(()=>{});box.insertBefore(o,c)}
+  return box;
 }
 function drawRemote(){
   if(page!=1&&page!=2)return;
@@ -482,7 +493,7 @@ function addBackup(){
   const box=el('div',null,'box'),note=el('div');note.setAttribute('role','alert');
   const down=el('button','⬇️ ব্যাকআপ নিন');down.type='button';
   down.onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='duty-khata-backup-'+key(new Date())+'.json';document.body.append(a);a.click();a.remove();note.textContent='ব্যাকআপ ডাউনলোড হয়েছে।'};
-  const file=el('input');file.type='file';file.accept='.json,application/json';file.hidden=true;
+  const file=el('input');file.type='file';file.hidden=true;
   const up=el('button','⬆️ ব্যাকআপ ফিরিয়ে আনুন');up.type='button';
   up.onclick=()=>{if((data.pins||{}).final&&!admin){note.textContent='ফিরিয়ে আনতে আগে ফাইনাল অনুমোদনকারী মোড চালু করুন।';return}file.value='';file.click()};
   file.onchange=async()=>{
@@ -491,7 +502,7 @@ function addBackup(){
     }catch(x){note.textContent='এই ফাইলটি সঠিক ব্যাকআপ নয়।';return}
     if(!confirm(tr('এখনকার সব ডাটা বদলে যাবে। চালিয়ে যাবেন?')))return;
     try{if(col)await Promise.all(Object.entries(o).map(([k,v])=>col.doc(k).set(v)));else localStorage.setItem('duty',JSON.stringify(o))}catch(x){note.textContent='এখানে সেভ করা যাচ্ছে না। অ্যাপের লিংক থেকে খুলুন।';return}
-    data=o;$('dlg').close('x');render();$('msg').textContent='ব্যাকআপ ফিরিয়ে আনা হয়েছে।';
+    data=o;$('dlg').close('x');render();$('msg').textContent='ব্যাকআপ ফিরিয়ে আনা হয়েছে।';if(document.body.classList.contains('home'))alert(tr('ব্যাকআপ ফিরিয়ে আনা হয়েছে।'));
   };
   box.append(el('b','ডাটা ব্যাকআপ'),down,up,file,note);$('body').append(box);
 }
@@ -500,7 +511,10 @@ $('mon').onchange=$('yr').onchange=()=>{cur=new Date(+$('yr').value,+$('mon').va
 const tab=n=>{page=n;const appr=n==1||n==2;
   $('list').hidden=$('nav').hidden=n!=0;$('total').hidden=$('report').hidden=n==0;$('pay').hidden=n==0;$('appr').hidden=!appr;
   ['t1','t2','t3','t4'].forEach((id,i)=>$(id).className=i==n?'go':'');render();document.querySelector('table').hidden=n==3;$(n==3?'report':'total').after($('pay'));totals();scrollTo(0,0)};
-$('t1').onclick=()=>tab(0);$('t2').onclick=()=>tab(1);$('t3').onclick=()=>tab(2);$('t4').onclick=()=>tab(3);
+function enter(n){history.pushState({s:n},'');document.body.classList.remove('home');tab(n)}
+function home(){document.body.classList.add('home');document.body.classList.remove('sharing');tab(3);scrollTo(0,0)}
+$('t1').onclick=()=>enter(0);$('t2').onclick=()=>enter(1);$('t3').onclick=()=>enter(2);$('t4').onclick=()=>enter(3);
+$('back').onclick=()=>history.back();addEventListener('popstate',home);
 function reportText(){
   const m=data[mid()]||{},list=days(),st=status(),s=S();
   const lines=['অ্যাটেনডেন্স রিপোর্ট',$('title').textContent,'',$('total').textContent];
@@ -509,12 +523,10 @@ function reportText(){
   if(shown&&st.final&&+s.pay>0)lines.push('মোট বেতন: '+taka(+s.pay+otSum()*(+s.rate||0)-(+s.cut||0)));
   return tr(lines.join('\n'));
 }
-$('share').onclick=async()=>{
+$('share').onclick=()=>{
   if(!ready)return;
-  const text=reportText();
-  try{if(navigator.share){await navigator.share({title:'অ্যাটেনডেন্স রিপোর্ট',text});return}}catch(x){if(x.name=='AbortError')return}
-  try{await navigator.clipboard.writeText(text);$('msg').textContent='রিপোর্ট কপি হয়েছে। এখন WhatsApp-এ পেস্ট করুন।'}
-  catch(x){$('body').replaceChildren();const t=el('textarea',text);t.rows=12;t.style.width='100%';$('body').append(t);open('লেখাটি কপি করুন',()=>{});t.select()}
+  history.pushState({s:4},'');document.body.classList.remove('home');document.body.classList.add('sharing');
+  $('sharebox').replaceChildren(el('h2','রিপোর্ট শেয়ার করুন'),panel(reportText(),'লেখাটি কপি করুন'));scrollTo(0,0);
 };
 $('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
 $('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
@@ -527,7 +539,7 @@ function local(msg){
   try{data=JSON.parse(localStorage.getItem('duty'))||{};localStorage.setItem('duty',JSON.stringify(data))}catch(x){msg='⚠ এখানে লিখলে সেভ থাকবে না। অ্যাপের লিংক থেকে খুলুন।'}
   start(msg);
 }
-tab(3);
+document.body.classList.add('home');tab(3);
 review();
 (async()=>{
   render();

@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ডিউটি খাতা</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e58">
+<link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="২৬ থেকে ২৫ তারিখের মাস ধরে দিন ও রাতের শিফট, ওভারটাইম আর ছুটির হিসাব রাখার খাতা। প্রতিটি দিনে রং, নোট ও ডিউটি বদলানো যায়।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#14241f;--mute:#566b64;--line:#cbd9d3;--acc:#0b6e58;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a17;--card:#182622;--ink:#e6f0ec;--mute:#9bb2aa;--line:#2f453e;--acc:#4cc4a4;--on:#06201a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1a17;--card:#182622;--ink:#e6f0ec;--mute:#9bb2aa;--line:#2f453e;--acc:#4cc4a4;--on:#06201a;color-scheme:dark}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Siliguri",sans-serif}
+main{max-width:640px;margin:auto;padding:12px}
+h1{font-size:1.4rem;margin:0}.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}.go{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+#sum div{background:var(--card);padding:6px;text-align:center;font-size:.85rem}#sum b{display:block;font-size:1.3rem;color:var(--acc)}
+.boxes{display:grid;grid-template-columns:1fr 1fr 72px;gap:6px;margin-top:4px}.boxes label{margin:0;font-size:.8rem;min-width:0}.boxes input{height:36px;font-size:.95rem}
+.day{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.day{background:var(--card);padding:6px 10px;cursor:pointer}.day input{width:100%;min-width:0;background:transparent;color:inherit;border:1px dashed currentColor;padding:2px 6px}
+.day small{display:block;color:inherit;opacity:.8}.today{box-shadow:inset 4px 0 var(--acc)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(92vw,420px)}
+label{display:block;margin:8px 0}label>input,label>select{width:100%}
+#sw{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0}
+#sw button{aspect-ratio:1;padding:0;border-radius:50%}#sw .sel{outline:3px solid var(--acc)}
+.tabs{display:grid;grid-template-columns:1fr;gap:6px}table{width:100%;border-collapse:collapse;margin-top:10px;background:var(--card)}th,td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+#total{background:var(--acc);color:var(--on);text-align:center;font-weight:700;font-size:1.15rem;padding:10px;border-radius:8px;margin-top:8px}
+#msg{color:var(--mute);font-size:.85rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}.box h2{font-size:1.1rem;margin:0 0 4px}.box input{width:100%}.box button{width:100%;margin-top:6px}
+.box .row{display:flex;justify-content:space-between;gap:8px}.box .net{font-size:1.25rem;font-weight:700;color:var(--acc);border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+#list{margin-bottom:10px}button:disabled{opacity:.5;cursor:default}
+
+/* থিম ও সাজ */
+:root{--a1:#0b6e58;--a2:#4cc4a4}
+:root[data-c=blue]{--a1:#1d5fbf;--a2:#7ab4ff}
+:root[data-c=purple]{--a1:#6b3fc0;--a2:#b99cff}
+:root[data-c=orange]{--a1:#b45309;--a2:#ffb35c}
+:root[data-c=pink]{--a1:#b8326b;--a2:#ff94bd}
+:root,:root[data-theme=light]{--acc:var(--a1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:var(--a2)}}
+:root[data-theme=dark]{--acc:var(--a2)}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 14%,var(--bg)),var(--bg) 320px) no-repeat var(--bg);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--acc);color:var(--on);border-radius:18px;padding:14px 16px;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 35%,transparent)}
+header button{background:color-mix(in srgb,var(--on) 16%,transparent);color:var(--on);border-color:transparent}
+button,input,select{border-radius:10px}
+.tabs button{text-align:left;padding:12px 16px;border-radius:14px;font-weight:600;box-shadow:0 2px 8px #0000000f}
+.tabs button.go{box-shadow:0 6px 14px color-mix(in srgb,var(--acc) 35%,transparent)}
+#total{border-radius:16px;padding:18px;font-size:1.25rem;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 30%,transparent)}
+.box{border-radius:16px;padding:14px;box-shadow:0 4px 14px #00000012}
+#sum{gap:8px;background:none;border:0;margin-top:8px}#sum div{border-radius:14px;padding:12px 6px;border-top:4px solid var(--acc);box-shadow:0 4px 12px #00000010}#sum b{font-size:1.7rem}
+#list{display:grid;gap:8px}#list .day{border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:10px 12px}
+dialog{border-radius:18px}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a1),color-mix(in srgb,var(--a1) 55%,#000));color:#fff;padding:18px 16px}
+header::after{content:"";position:absolute;right:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:#ffffff14;pointer-events:none}
+header button{color:#fff;background:#ffffff26;align-self:flex-start;position:relative;z-index:1}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}#logo{width:68px;height:68px;flex:none;filter:drop-shadow(0 4px 8px #0005)}
+.brand h1{font-size:1.6rem;line-height:1.3}.brand p{margin:0;font-size:.85rem;opacity:.9}
+header{justify-content:center;padding:30px 16px;border-radius:22px;text-align:center;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--a1) 85%,#fff),var(--a1) 40%,color-mix(in srgb,var(--a1) 45%,#000))}
+header::after{content:"";position:absolute;inset:8px;right:8px;bottom:8px;width:auto;height:auto;border-radius:15px;border:1.5px solid #f6d58a;background:none}
+header h1{margin:0;line-height:1.35;color:#fff}header h1 span{display:block}
+header h1 span:first-child{font-size:2.1rem;text-shadow:0 3px 10px #0006}
+header h1 span:last-child{font-size:1.5rem;color:#f6d58a;display:flex;align-items:center;justify-content:center;gap:10px}
+header h1 span:last-child::before,header h1 span:last-child::after{content:"";width:44px;height:1.5px;background:#f6d58a}
+
+header button{position:absolute;top:14px;right:14px;padding:2px 7px;font-size:.95rem}
+#cover{display:block;width:100%;height:auto;border-radius:22px;margin-bottom:8px;box-shadow:0 8px 20px #0003}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+body.home #top2,body.home #backbar,body.home #title,body.home #msg,body.home #total,body.home #pay,body.home #appr,body.home #list,body.home #edit,body.home #nav,body.home #report,body.home #adm,body.home #sharebox{display:none!important}
+body:not(.home) #cover,body:not(.home) header,body:not(.home) .tabs,body:not(.sharing) #sharebox{display:none!important}
+body.sharing #total,body.sharing #pay,body.sharing #appr,body.sharing #list,body.sharing #edit,body.sharing #nav,body.sharing #report,body.sharing #adm,body.sharing #msg{display:none!important}
+#back{margin-bottom:8px;font-weight:600}
+#top{background:var(--a1);color:#fff;font-weight:700;font-size:1.2rem;padding:10px 14px;margin:-12px -12px 0}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 8px;background:var(--card);margin:0 -12px;padding:12px 8px 28px}
+#crumb{grid-column:1/-1;color:var(--mute);border-bottom:1px solid var(--line);padding:0 6px 8px}
+.mods button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:8px 2px;color:var(--acc);font-weight:600;font-size:.9rem;line-height:1.3;text-align:center;box-shadow:none}
+.mods button:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.mods svg{width:48px;height:48px;fill:currentColor}
+body:not(.home) #top,body:not(.home) .mods{display:none!important}
+@media(min-width:900px){
+main{max-width:none;padding:24px 40px}
+#top{margin:-24px -40px 0;padding:12px 40px}
+.mods{grid-template-columns:repeat(8,1fr);margin:0 -40px;padding:20px 40px 40px;min-height:calc(100vh - 56px);align-content:start}
+.mods svg{width:64px;height:64px}
+.mods button{font-size:1rem}
+#list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
+#sum{grid-template-columns:repeat(7,1fr)}
+}
+#backbar{position:sticky;top:8px;z-index:5;display:flex;gap:8px;margin-bottom:8px}
+#backbar button{background:var(--a1);color:#fff;border-color:transparent;padding:10px 18px;font-weight:600;box-shadow:0 4px 12px #0003}
+#nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:stretch}
+#nav>button{font-size:1.6rem;line-height:1;padding:0;height:48px}
+#nav>span{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+#nav select{width:100%;height:48px;min-width:0}
+#backbar{justify-content:space-between}#backbar button{height:46px;line-height:1;white-space:nowrap}
+#edit{display:grid;gap:8px;margin-top:8px}#edit .box{margin:0}#edit select{width:100%}#edit small{display:block;color:var(--mute)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.counts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:.85rem}.counts b{display:block;font-size:1.4rem;color:var(--acc)}
+@media(min-width:900px){#edit{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}#edit>.counts{grid-column:1/-1;grid-template-columns:repeat(5,1fr)}}
+:root[data-c=red]{--a1:#b42318;--a2:#ff8a80}
+:root[data-c=teal]{--a1:#0f766e;--a2:#5eead4}
+:root[data-c=sky]{--a1:#0369a1;--a2:#7dd3fc}
+:root[data-c=indigo]{--a1:#3730a3;--a2:#a5b4fc}
+:root[data-c=maroon]{--a1:#7f1d3f;--a2:#f9a8c4}
+:root[data-c=brown]{--a1:#7c4a21;--a2:#e0b088}
+:root[data-c=gold]{--a1:#8a6500;--a2:#f5d061}
+:root[data-c=olive]{--a1:#4d6b12;--a2:#bef264}
+:root[data-c=gray]{--a1:#475569;--a2:#cbd5e1}
+:root[data-c=black]{--a1:#111827;--a2:#e5e7eb}
+:root[data-w=sunset] body{background:linear-gradient(160deg,color-mix(in srgb,#ffb347 45%,var(--bg)),color-mix(in srgb,#ff5e62 35%,var(--bg)),color-mix(in srgb,#7b4397 30%,var(--bg))),var(--bg);background-attachment:fixed}
+:root[data-w=ocean] body{background:linear-gradient(180deg,color-mix(in srgb,#56ccf2 40%,var(--bg)),color-mix(in srgb,#2f80ed 35%,var(--bg))),var(--bg);background-attachment:fixed}
+:root[data-w=forest] body{background:linear-gradient(160deg,color-mix(in srgb,#a8e063 40%,var(--bg)),color-mix(in srgb,#13795b 38%,var(--bg))),var(--bg);background-attachment:fixed}
+:root[data-w=lavender] body{background:linear-gradient(160deg,color-mix(in srgb,#c471f5 35%,var(--bg)),color-mix(in srgb,#fa71cd 28%,var(--bg))),var(--bg);background-attachment:fixed}
+:root[data-w=rose] body{background:linear-gradient(160deg,color-mix(in srgb,#ffd1dc 70%,var(--bg)),color-mix(in srgb,#f857a6 30%,var(--bg))),var(--bg);background-attachment:fixed}
+:root[data-w=aurora] body{background:linear-gradient(135deg,color-mix(in srgb,#ff6b6b 32%,var(--bg)),color-mix(in srgb,#ffd93d 32%,var(--bg)),color-mix(in srgb,#6bcb77 32%,var(--bg)),color-mix(in srgb,#4d96ff 32%,var(--bg))),var(--bg);background-attachment:fixed}
+:root[data-w=dots] body{background:radial-gradient(color-mix(in srgb,var(--acc) 30%,transparent) 2px,transparent 2.5px) 0 0/22px 22px,var(--bg);background-attachment:fixed}
+:root[data-w=stripes] body{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--acc) 12%,transparent) 0 12px,transparent 12px 24px),var(--bg);background-attachment:fixed}
+:root[data-w] .mods{background:color-mix(in srgb,var(--card) 35%,transparent);min-height:0;border-radius:0 0 18px 18px}
+#edit .box button{width:100%;margin-top:6px}.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}#edit .lrow button{width:auto}
+#top2{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -12px 8px;padding:8px 12px;box-shadow:0 4px 10px #0001}
+#top2 #backbar{position:static;margin:0}#top2 #nav{margin:8px 0 0}#top2 #title{margin:6px 0 0}
+@media(max-height:500px){#top2{position:static}}
+@media(min-width:900px){#top2{margin:0 -40px 12px;padding:10px 40px}}
+body.sharing #stick{display:none}
+#top2 .box{margin:8px 0 0;padding:8px 12px;font-size:.85rem}
+#top2 #pay h2{font-size:1rem;margin:0;display:inline-block}#top2 #pay button{float:right;width:auto;margin:0;padding:3px 10px}
+#top2 #pay .row{clear:both}#top2 #pay .row.ap{display:none}#top2 #pay .net{font-size:1.1rem}
+#stick .subs,#body>.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#stick .subs button,#body>.subs button{flex:1 0 auto;width:auto;margin:0;padding:5px 10px;font-size:.8rem;border-radius:999px}
+#stick .subs button[aria-pressed="true"],#body>.subs button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+.off{display:none!important}
+.ted{display:grid;grid-template-columns:1fr 1fr .6fr;gap:4px 6px}.ted .wide,.ted>button,.ted>div{grid-column:1/-1}.ted label{margin:0}.ted input{min-width:0;width:100%;margin:0;padding:5px}.ted>button{margin:2px 0 0;padding:5px}
+#supbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:3px solid var(--acc);padding:8px 12px;font-size:.85rem}#supbar button{margin:4px 6px 0 0;width:auto;padding:6px 10px}
+.lform{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.lform h2,.lform>button,.lform>div{grid-column:1/-1}#top2 .lform h2{font-size:1rem;margin:0}
+.lform label{margin:0;min-width:0}.lform select{width:100%;min-width:0}.lform>button{width:100%;padding:6px}
+@media(max-height:500px){#top2{position:static}}
+</style></head><body><main>
+<div id="top">ডিউটি খাতা</div><nav class="mods"><div id="crumb">🏠 <span>হোম</span> / <span>মডিউল</span></div><button type="button" id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>হাজিরা এন্ট্রি</span></button><button type="button" id="t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10H11zM14 2v8h8a8 8 0 0 0-8-8z"/></svg><span>ওভারটাইম</span></button><button type="button" id="t5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg><span>ছুটির আবেদন</span></button><button type="button" id="t6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 7h8M8 12h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>ছুটির সামারি</span></button><button type="button" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="var(--bg)" stroke-width="2.5"/></svg><span>ফার্স্ট অ্যাপ্রুভ</span></button><button type="button" id="t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z"/><path d="M12 8v8M5 16v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>ফাইনাল অ্যাপ্রুভ</span></button><button type="button" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9.5a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.700" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17.500" r="1.3"/></svg><span>সাহায্য</span></button><button type="button" id="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5M4 4l4 4M16 16l4 4M20 4l-4 4M8 16l-4 4" stroke="currentColor" stroke-width="3"/></svg><span>সেটিংস ও ব্যাকআপ</span></button></nav><div id="top2"><div id="backbar"><button id="back" type="button">‹ <span>ব্যাক</span></button><button id="homebtn" type="button">🏠 <span>হোম</span></button></div><div class="bar" id="nav" hidden><button id="prev" aria-label="আগের">‹</button><span><select id="mon" aria-label="মাস"></select> <select id="yr" aria-label="বছর"></select></span><button id="next" aria-label="পরের">›</button></div><p id="title" style="text-align:center;margin:4px 0"></p><div id="stick"></div></div><div id="adm" class="box" hidden></div>
+
+
+<p id="msg">তথ্য আনা হচ্ছে…</p><div id="total" hidden></div><div id="pay" hidden></div><div id="appr" hidden></div><div id="list"></div><div id="edit"></div><div id="sharebox" class="box"></div>
+<section id="report" hidden><div id="sum"></div><div id="leaves" class="box"></div><table><thead><tr><th>তারিখ</th><th>ইন</th><th>আউট</th><th>OT</th></tr></thead><tbody id="rows"></tbody></table></section>
+<dialog id="dlg"><form method="dialog" id="f"><h3 id="dh"></h3><div id="body"></div>
+<div class="bar"><button value="x" formnovalidate>বাতিল</button><button class="go" value="ok">সেভ করুন</button></div></form></dialog>
+</main>
+<script>
+let LANG='en',LOC='en-GB';
+const EN={
+'অ্যাটেনডেন্স':'Attendance','রিপোর্ট':'Report','অ্যাটেনডেন্স রিপোর্ট':'Attendance Report','সেটিংস':'Settings',
+'ওভারটাইম ও ছুটির সামারি':'Overtime & Leave Summary','হাজিরা এন্ট্রি':'Attendance Entry','ফার্স্ট অ্যাপ্রুভ':'First Approval','ফাইনাল অ্যাপ্রুভ':'Final Approval','রিপোর্ট শেয়ার করুন':'Share Report',
+'আগের':'Previous','পরের':'Next','মাস':'Month','বছর':'Year','থেকে':'to','তথ্য আনা হচ্ছে…':'Loading…','তারিখ':'Date','ইন':'In','আউট':'Out','বাতিল':'Cancel','সেভ করুন':'Save',
+'রবিবার':'Sunday','সোমবার':'Monday','মঙ্গলবার':'Tuesday','বুধবার':'Wednesday','বৃহস্পতিবার':'Thursday','শুক্রবার':'Friday','শনিবার':'Saturday',
+'ছুটি নয়':'No leave','হাফ ডে ছুটি (৪ ঘণ্টা)':'Half-day leave (4 hours)','অসুস্থ ছুটি':'Sick leave','সাধারণ ছুটি':'Casual leave','জমাকৃত ছুটি':'Earned leave','ছুটি':'Leave',
+'শহীদ দিবস':"Martyrs' Day",'স্বাধীনতা দিবস':'Independence Day','পহেলা বৈশাখ':'Pohela Boishakh','মে দিবস':'May Day','বিজয় দিবস':'Victory Day','বিশেষ দিন':'Special day','অফডে':'Off day',
+'ইন সময়':'In time','আউট সময়':'Out time','OT (ঘণ্টা)':'OT (hours)','সময় মুছুন':'Clear time','হাফ ডে:':'Half day:','হাফ ডে':'Half day','ডিউটি করা দিন':'Days worked','মোট ছুটি':'Total leave','ছুটির তালিকা':'Leave list','এই মাসে কোনো ছুটি নেই।':'No leave this month.',
+'এই মাসের মোট ওভারটাইম:':'Total overtime this month:','চূড়ান্ত বেতনের হিসাব':'Final Salary','বাকি':'Pending','(ফাইনাল অনুমোদনকারী)':'(final approver)',
+'অনুমোদনের পর হিসাব বদলেছে, তাই আবার অ্যাপ্রুভ লাগবে।':'Records changed after approval, so approval is needed again.','“সেটিংস” থেকে মাসিক বেতন ও OT রেট দিন।':'Enter monthly salary and OT rate in Settings.','আগে “সেটিংস” থেকে মাসিক বেতন ও OT রেট দিন।':'First enter monthly salary and OT rate in Settings.',
+'মাসিক বেতন':'Monthly salary','ওভারটাইম':'Overtime','কর্তন / অগ্রিম':'Deduction / advance','মোট বেতন':'Total salary','দুজন অ্যাপ্রুভ করলে বেতনের হিসাব এখানে দেখা যাবে।':'Salary appears here after both approvals.',
+'বের হোন':'Exit','ফাইনাল অনুমোদনকারী মোড চালু: সবকিছু এডিট করা যাবে।':'Final approver mode is on: everything can be edited.','পূর্ণ নিয়ন্ত্রণ':'Full control','হাজিরা দেখুন ও এডিট করুন':'View and edit attendance','বেতন, OT রেট ও সেটিংস বদলান':'Change salary, OT rate and settings',
+'ফার্স্ট অ্যাপ্রুভ বাতিল করুন':'Cancel First Approval','ফার্স্ট অ্যাপ্রুভ নিজে দিন':'Give First Approval yourself','ফার্স্ট অ্যাপ্রুভের PIN মুছে দিন':'Delete First Approval PIN',
+'নিচের হাজিরা ও ওভারটাইম মিলিয়ে দেখুন।':'Check the attendance and overtime below.','আপনার PIN':'Your PIN','নতুন PIN ঠিক করুন (কমপক্ষে ৪ অঙ্ক)':'Set a new PIN (at least 4 digits)','PIN আবার লিখুন':'Re-enter PIN',
+'রিকভারি শব্দ (PIN ভুলে গেলে লাগবে, মনে রাখুন)':'Recovery word (needed if you forget the PIN)','অ্যাপ্রুভ বাতিল করুন':'Cancel approval','ফার্স্ট অ্যাপ্রুভ করুন':'Give First Approval','ফাইনাল অ্যাপ্রুভ করুন':'Give Final Approval','PIN সেভ করুন':'Save PIN','আগে ফার্স্ট অ্যাপ্রুভ হতে হবে।':'First Approval is needed first.',
+'দুই ঘরে একই PIN দিন, কমপক্ষে ৪ অঙ্ক।':'Enter the same PIN in both boxes, at least 4 digits.','রিকভারি শব্দ দিন, কমপক্ষে ৪ অক্ষর।':'Enter a recovery word, at least 4 characters.','অন্যজনের থেকে আলাদা PIN দিন।':"Use a PIN different from the other approver's.",'PIN ভুল।':'Wrong PIN.',
+'PIN ভুলে গেছেন?':'Forgot PIN?','রিকভারি শব্দ':'Recovery word','নতুন PIN (কমপক্ষে ৪ অঙ্ক)':'New PIN (at least 4 digits)','নতুন PIN আবার লিখুন':'Re-enter new PIN','নতুন PIN সেভ করুন':'Save new PIN','রিকভারি শব্দ ভুল।':'Wrong recovery word.','নতুন PIN সেভ হয়েছে। আবার অ্যাপ্রুভ দিন।':'New PIN saved. Please approve again.',
+'আগে থেকে রিকভারি শব্দ ঠিক করে রাখুন। PIN মনে থাকতেই এটি করতে হবে।':'Set a recovery word in advance, while you still remember the PIN.','এখনকার PIN':'Current PIN','নতুন রিকভারি শব্দ (কমপক্ষে ৪ অক্ষর)':'New recovery word (at least 4 characters)','রিকভারি শব্দ সেভ করুন':'Save recovery word','কমপক্ষে ৪ অক্ষর দিন।':'Enter at least 4 characters.',
+'এখন ফাইনাল অ্যাপ্রুভ দিন':'Give Final Approval now','ফার্স্ট অ্যাপ্রুভ হয়ে গেছে, ফাইনাল অ্যাপ্রুভ বাকি।':'First Approval is done; Final Approval is pending.','অ্যাপ্রুভ হয়েছে:':'Approved:',
+'সবকিছু দেখতে ও এডিট করতে ফাইনাল PIN দিন':'Enter the final PIN to view and edit everything','পূর্ণ নিয়ন্ত্রণ খুলুন':'Open full control',
+'সেভ হচ্ছে…':'Saving…','সেভ হয়েছে (শুধু এই ফোনে)।':'Saved (on this phone only).','সেভ হয়েছে।':'Saved.','সেভ হয়নি। ইন্টারনেট দেখে আবার লিখুন।':'Not saved. Check the internet and enter again.','এখানে সেভ করা যাচ্ছে না। অ্যাপের লিংক থেকে খুলুন।':'Cannot save here. Open from the app link.',
+'ফাইনাল অ্যাপ্রুভ হয়ে গেছে। শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।':'Final Approval is done. Only the final approver can make changes.',
+'দিনের ধরন':'Day type','সাধারণ দিন':'Normal day','বিশেষ দিন / দিবস (ডিউটি করলে OT)':'Special day / holiday (duty counts as OT)','দিবসের নাম':'Holiday name','যেমন: বিজয় দিবস':'e.g. Victory Day','অফডেতে কত ঘণ্টা ডিউটি করলেন (পুরোটাই ওভারটাইম)':'Hours worked on off day (all counted as OT)','ওভারটাইম (ঘণ্টা)':'Overtime (hours)','ঘণ্টা ডিউটি':'hours duty','নোট':'Note','রং':'Colour','রং মুছুন':'Clear colour','নিজের পছন্দের রং':'Custom colour',
+'সাধারণ দিনে কত ঘণ্টার বেশি হলে OT':'OT after how many hours on a normal day','বিশেষ দিনের রং':'Special day colour','মাসিক বেতন (টাকা)':'Monthly salary (Tk)','প্রতি ঘণ্টা OT রেট (টাকা)':'OT rate per hour (Tk)','কর্তন / অগ্রিম (প্রতি মাসে, না থাকলে খালি)':'Deduction / advance (monthly, blank if none)',
+'থিমের রং':'Theme colour','সবুজ':'Green','নীল':'Blue','বেগুনি':'Purple','কমলা':'Orange','গোলাপি':'Pink','আলো':'Display mode','ফোনের মতো (অটো)':'Same as phone (auto)','দিনের (সাদা)':'Light','রাতের (কালো)':'Dark','অফডে, OT ও বেতন শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।':'Only the final approver can change off day, OT and salary.',
+'রিপোর্ট কপি হয়েছে। এখন WhatsApp-এ পেস্ট করুন।':'Report copied. Paste it into WhatsApp.','লেখাটি কপি করুন':'Copy the text',
+'অনলাইন তথ্য আনা যায়নি। এখন লিখলে শুধু এই ডিভাইসে থাকবে।':'Could not load online data. Entries will stay on this device only.','এখানে লিখলে সেভ থাকবে না। অ্যাপের লিংক থেকে খুলুন।':'Entries here will not be saved. Open from the app link.','তথ্য শুধু এই ফোনে থাকবে।':'Data stays on this phone only.','তথ্য শুধু এই ডিভাইসে থাকবে।':'Data stays on this device only.','ইন ও আউট ঘরে সময় দিন, অন্য তথ্যের জন্য তারিখে চাপ দিন।':'Enter in and out times; tap a date for more.',
+'কভার ছবি: ভোরের আকাশ, কারখানা, ঘড়ি ও ক্যালেন্ডার':'Cover picture: dawn sky, factory, clock and calendar','ঘণ্টা':'hours','ডিউটি':'duty','ফিরে যান':'Back','ব্যাক':'Back',"তারিখ লিখুন":"Enter date","এই তারিখে ছুটি আছে।":"There is leave on this date.","সাহায্য":"Help","🆘 সাহায্য":"🆘 Help","কী সমস্যা হচ্ছে লিখুন":"Describe the problem","📤 সাহায্য ফাইল পাঠান":"📤 Send help file","সাহায্য নম্বর: ":"Help number: ","📥 পাওয়া ফাইল খুলুন":"📥 Open a received file","ফাইলে আপনার হাজিরা ও ছুটির তথ্য যাবে। বেতন ও PIN যাবে না।":"The file carries your attendance and leave data. Salary and PINs are not included.","এই ফাইলটি সঠিক নয়।":"This file is not valid.","ফাইলটি ডাউনলোড হয়েছে। WhatsApp-এ পাঠিয়ে দিন।":"The file was downloaded. Send it on WhatsApp.","↩️ শেষ ঠিক করাটি ফিরিয়ে নিন":"↩️ Undo the last fix","আগের অবস্থায় ফিরে যাবেন?":"Go back to the previous state?","ব্যবহারকারীর তথ্য সাময়িকভাবে খুলবে। আপনার নিজের তথ্য বদলাবে না।":"The user's data will open temporarily. Your own data will not change.","📤 ঠিক করা ফাইল পাঠান":"📤 Send fixed file","✖ সাপোর্ট বন্ধ":"✖ Close support","🛠️ সাপোর্ট মোড":"🛠️ Support mode","ফাইলে কোনো পরিবর্তন নেই।":"The file has no changes.","এই পরিবর্তনগুলো বসাবেন?":"Apply these changes?","পরিবর্তন বসানো হয়েছে।":"Changes applied.",'✔ অ্যাপ্রুভ':'✔ Approve','📱 অন্য ফোন':'📱 Other phone','🔓 পূর্ণ নিয়ন্ত্রণ':'🔓 Full control','🗒️ ছুটির তালিকা':'🗒️ Leave list','🗓️ হাজিরা':'🗓️ Attendance','⏱️ ওভারটাইম':'⏱️ Overtime','➕ নতুন আবেদন':'➕ New application','⏳ অপেক্ষায়':'⏳ Pending','📊 সামারি':'📊 Summary','🧮 হিসাব':'🧮 Calculation','🎨 চেহারা':'🎨 Appearance','💾 ব্যাকআপ':'💾 Backup','অ্যাপ্রুভের অপেক্ষায় কোনো আবেদন নেই।':'No application is waiting for approval.','💰 বেতন':'💰 Salary','📋 ছুটি সামারি':'📋 Leave Summary','📋 ছুটির সামারি দেখুন':'📋 View Leave Summary','ছুটির সামারি':'Leave Summary','অনুমোদিত ওভারটাইম':'Approved overtime','এখনো কোনো অনুমোদিত হাজিরা নেই।':'No approved attendance yet.','হাফ ডে ক্যাজুয়াল লিভ':'Half-day casual leave','হাফ ডে সিক লিভ':'Half-day sick leave','হাফ ডে আর্ন লিভ':'Half-day earned leave','ছুটির আবেদন':'Leave application','ছুটির ধরন':'Leave type','➕ আবেদন করুন':'➕ Apply','অ্যাপ্রুভের অপেক্ষায়':'Waiting for approval','⏳ অ্যাপ্রুভের অপেক্ষায়':'⏳ Waiting for approval','অনুমোদনকারীর PIN':'Approver PIN','✔ অ্যাপ্রুভ করুন':'✔ Approve','আবেদন বাতিল':'Cancel application','✅ অনুমোদিত ছুটি':'✅ Approved leave','এখনো কোনো অনুমোদিত ছুটি নেই।':'No approved leave yet.','এই ছুটি বাতিল করবেন?':'Cancel this leave?','লাল':'Red','ফিরোজা':'Teal','আকাশি':'Sky blue','গাঢ় নীল':'Indigo','মেরুন':'Maroon','বাদামি':'Brown','সোনালি':'Gold','জলপাই':'Olive','ধূসর':'Grey','কালো':'Black','সূর্যাস্ত':'Sunset','সমুদ্র':'Ocean','বন':'Forest','ল্যাভেন্ডার':'Lavender','গোলাপ':'Rose','রংধনু':'Rainbow','বিন্দু নকশা':'Dots','দাগ নকশা':'Stripes','ওয়ালপেপার':'Wallpaper','সাদামাটা':'Plain','ডিউটি খাতা':'Duty Khata','হোম':'Home','মডিউল':'Modules','ওভারটাইম ও ছুটি':'Overtime & Leave','রিপোর্ট শেয়ার':'Share Report','সেটিংস ও ব্যাকআপ':'Settings & Backup','অন্য অ্যাপে শেয়ার করুন':'Share with another app','WhatsApp-এ পাঠান':'Send on WhatsApp','লিংক কপি করুন':'Copy link','কপি হয়েছে।':'Copied.','লেখায় চেপে ধরে কপি করুন।':'Press and hold the text to copy it.',
+'ডাটা ব্যাকআপ':'Data backup','ব্যাকআপ নিন':'Download backup','ব্যাকআপ ফিরিয়ে আনুন':'Restore backup','ব্যাকআপ ডাউনলোড হয়েছে।':'Backup downloaded.','ব্যাকআপ ফিরিয়ে আনা হয়েছে।':'Backup restored.','এই ফাইলটি সঠিক ব্যাকআপ নয়।':'This file is not a valid backup.','এখনকার সব ডাটা বদলে যাবে। চালিয়ে যাবেন?':'All current data will be replaced. Continue?','ফিরিয়ে আনতে আগে ফাইনাল অনুমোদনকারী মোড চালু করুন।':'Turn on final approver mode first to restore.',
+'বেতন দেখান':'Show salary','বেতন লুকান':'Hide salary','দেখান / লুকান':'Show / hide',
+'অন্য ফোন থেকে অ্যাপ্রুভ':'Approve from another phone','অ্যাপ্রুভের লিংক পাঠান':'Send approval link','অনুমোদন কোড এখানে পেস্ট করুন':'Paste the approval code here','কোড যাচাই করুন':'Check code',
+'লিংক কপি হয়েছে। অনুমোদনকারীকে পাঠান।':'Link copied. Send it to the approver.','কোডটি সঠিক নয়।':'The code is not valid.','এটি অন্য মাসের কোড।':'This code is for another month.','হিসাব বদলে গেছে। নতুন লিংক পাঠান।':'Records have changed. Send a new link.','অনলাইন লিংক থেকে অ্যাপ খুললে পাঠানো যাবে।':'Open the app from its online link to send.'};
+const KEYS=Object.keys(EN).sort((a,b)=>b.length-a.length);
+function tr(s){if(LANG!='en'||!/[\u0980-\u09ff]/.test(s))return s;
+  const t=s.trim();if(EN[t])return s.replace(t,()=>EN[t]);
+  for(const k of KEYS)if(s.includes(k))s=s.split(k).join(EN[k]);
+  return s.replace(/[০-৯]/g,c=>c.charCodeAt(0)-0x9e6)}
+function fix(n){
+  if(n.nodeType==3){const p=n.parentElement;if(!p||p.closest('script,style,textarea,[data-raw]'))return;
+    if(n.nodeValue!==n.__out)n.__bn=n.nodeValue;const v=tr(n.__bn);n.__out=v;if(n.nodeValue!==v)n.nodeValue=v;return}
+  if(n.nodeType!=1)return;
+  for(const a of ['aria-label','title','placeholder']){if(!n.hasAttribute(a))continue;const now_=n.getAttribute(a),m=n.__a||(n.__a={});
+    if(!m[a]||m[a].out!==now_)m[a]={bn:now_};m[a].out=tr(m[a].bn);if(m[a].out!==now_)n.setAttribute(a,m[a].out)}
+  n.childNodes.forEach(fix)}
+new MutationObserver(l=>l.forEach(x=>x.type=='childList'?x.addedNodes.forEach(fix):fix(x.target))).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder']});
+fix(document.body);
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const W=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const LV={'':'ছুটি নয়',half:'হাফ ডে ছুটি (৪ ঘণ্টা)',half_casual:'হাফ ডে ক্যাজুয়াল লিভ',half_sick:'হাফ ডে সিক লিভ',half_earned:'হাফ ডে আর্ন লিভ',sick:'অসুস্থ ছুটি',casual:'সাধারণ ছুটি',earned:'জমাকৃত ছুটি'};
+const COL='#000000 #434343 #666666 #999999 #b7b7b7 #cccccc #d9d9d9 #efefef #f3f3f3 #ffffff #980000 #ff0000 #ff9900 #ffff00 #00ff00 #00ffff #4a86e8 #0000ff #9900ff #ff00ff #f4cccc #fce5cd #fff2cc #d9ead3 #d0e0e3 #c9daf8 #cfe2f3 #d9d2e9 #ead1dc #e6b8af'.split(' ');
+const isHalf=l=>!!l&&l.startsWith('half');
+function tally(list,m){const c={sick:0,casual:0,earned:0,half:0,hd:0};list.forEach(d=>{const l=(m[key(d)]||{}).lv;if(!l)return;if(isHalf(l)){c.hd++;c[l.slice(5)||'half']+=l=='half'?1:.5}else c[l]++});c.total=c.sick+c.casual+c.earned+c.half*.5;return c}
+const num=n=>n.toLocaleString(LOC);
+const dn=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date();
+let cur=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>25?1:0),1);
+let data={},col=null,ready=false;
+const DEF={off:0,change:6,anchor:key(now),shift:'A',A:'০৭:০০–১৯:০০',B:'১৯:০০–০৭:০০',CA:'০৭:০০–১৫:০০ ও ২৩:০০–০৭:০০',CB:'১৫:০০–২৩:০০'};
+const S=()=>({...DEF,...data.settings,change:data.settings&&data.settings.v2?data.settings.change:5});
+const mid=()=>'m-'+key(cur).slice(0,7);
+
+const SP={'02-21':'শহীদ দিবস','03-26':'স্বাধীনতা দিবস','04-14':'পহেলা বৈশাখ','05-01':'মে দিবস','12-16':'বিজয় দিবস'};
+const SPC='#fff2cc';
+function special(d,e){
+  const auto=SP[key(d).slice(5)];
+  if(!(e.sp??!!auto))return '';
+  return e.spn||auto||'বিশেষ দিন';
+}
+function duty(d){
+  return d.getDay()==S().off?'অফডে':'0';
+}
+function days(){
+  const a=[];for(let d=new Date(cur.getFullYear(),cur.getMonth()-1,26);d<=new Date(cur.getFullYear(),cur.getMonth(),25);d.setDate(d.getDate()+1))a.push(new Date(d));
+  return a;
+}
+const full=d=>d.toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'});
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const hostTheme=document.documentElement.dataset.theme;
+function theme(){const r=document.documentElement,s=S();r.dataset.c=s.th||'green';if(s.wp)r.dataset.w=s.wp;else delete r.dataset.w;
+  const m=s.mode||hostTheme;if(m)r.dataset.theme=m;else delete r.dataset.theme}
+function render(){
+  theme();
+  LANG=S().lang=='bn'?'bn':'en';LOC=LANG=='bn'?'bn-BD':'en-GB';document.documentElement.lang=LANG;fix(document.body);
+  $('mon').replaceChildren(...Array.from({length:12},(_,i)=>new Option(new Date(2000,i,1).toLocaleDateString(LOC,{month:'long'}),i)));
+  const m=data[mid()]||{},list=days();
+  $('title').textContent=full(list[0])+' থেকে '+full(list.at(-1));
+  const y=cur.getFullYear();
+  $('yr').replaceChildren(...[-3,-2,-1,0,1,2,3,4,5].map(n=>new Option(num(y+n).replace(/[,٬]/g,''),y+n)));
+  $('yr').value=y;$('mon').value=cur.getMonth();
+  $('list').replaceChildren(...list.map(d=>{
+    const e={...(m[key(d)]||{})},b=el('div',null,'day'+(key(d)==key(now)?' today':''));
+    const a=el('div');a.append(el('b',full(d)),' '+W[d.getDay()]);
+    const sn=special(d,e);
+    b.append(a);
+
+    if(!e.lv||isHalf(e.lv)){
+      const g=el('div',null,'boxes');g.onclick=ev=>ev.stopPropagation();
+      const box=(label,type,val)=>{const l=el('label',label),n=el('input');n.type=type;n.value=val;n.disabled=!ready||locked();l.append(n);g.append(l);return n};
+      const tin=box('ইন সময়','time',e.in||''),tout=box('আউট সময়','time',e.out||''),o=box('OT (ঘণ্টা)','number',otOf(d,e));
+      o.min=0;o.max=24;o.step=1;o.onfocus=()=>o.select();if(isHalf(e.lv))o.disabled=true;
+      const put=()=>{const id=mid();data[id]={...data[id],[key(d)]:{...e}};save(id,data[id],true);totals()};
+      const times=ev=>{
+        e.in=tin.value;if(isHalf(e.lv)&&ev.target==tin&&e.in)tout.value=addHalf(e.in);e.out=tout.value;e.man=false;e.ot=0;
+        e.ot=otOf(d,e);o.value=e.ot;
+        put();
+      };
+      tin.onchange=tout.onchange=times;
+      o.onchange=()=>{e.man=o.value!=='';e.ot=Math.floor(+o.value||0);o.value=otOf(d,e);put()};
+      b.append(g);
+      if(isHalf(e.lv)){const h=num((S().std??8)/2);b.append(el('b','✔ হাফ ডে: ডিউটি '+h+' ঘণ্টা, ছুটি '+h+' ঘণ্টা'))}
+    }
+    const info=[e.lv?tr(LV[e.lv]):'',d.getDay()==S().off?tr('অফডে'):'',sn?'★ '+tr(sn):'',e.duty||'',e.note||''].filter(Boolean).join(' · ');
+    if(info){const sm=el('small',info);sm.dataset.raw='';b.append(sm)}
+    const bg=e.color||(isHalf(e.lv)?'#ffe0b2':sn?S().spc||SPC:d.getDay()==S().off?'#f4cccc':'');
+    if(/^#[0-9a-f]{6}$/i.test(bg)){const n=parseInt(bg.slice(1),16);b.style.background=bg;b.style.color=((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)>140?'#111':'#fff'}
+    b.onclick=()=>editDay(d,e);return b;
+  }));
+  totals();
+}
+function hours(a,b){const m=t=>+t.slice(0,2)*60 + +t.slice(3,5);return Math.round(((m(b)-m(a)+1440)%1440||1440)/60*100)/100}
+function addHalf(t){const x=(+t.slice(0,2)*60 + +t.slice(3,5)+Math.round((S().std??8)*30))%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function otOf(d,e){
+  if(e.lv)return 0;
+  if(e.man||!e.in||!e.out)return Math.floor(+e.ot||0);
+  if(e.in=='00:00'&&e.out=='00:00')return 0;
+  const h=hours(e.in,e.out);
+  if(d.getDay()==S().off||special(d,e))return Math.floor(h);
+  return Math.max(0,Math.floor(h-(S().std??8)));
+}
+let shown=false;
+const taka=n=>shown?'৳ '+num(Math.round(n*100)/100):'৳ ••••';
+let page=0;
+function otSum(){const m=data[mid()]||{};return days().reduce((t,d)=>t+otOf(d,m[key(d)]||{}),0)}
+// অনুমোদনের সময়ের হিসাব; পরে কিছু বদলালে অনুমোদন বাতিল হয়ে যায়
+function stamp(){const m=data[mid()]||{},s=S();
+  return JSON.stringify([+s.pay||0,+s.rate||0,+s.cut||0,days().map(d=>{const e=m[key(d)]||{};return [e.in||'',e.out||'',otOf(d,e),e.lv||'']})])}
+const aid=()=>'a-'+key(cur).slice(0,7);
+function status(){const a=data[aid()]||{},now_=stamp();
+  const ok=x=>x&&x.sig===now_;const first=ok(a.first)?a.first:null;
+  return {first,final:first&&ok(a.final)?a.final:null,stale:!!((a.first&&!ok(a.first))||(a.final&&!ok(a.final)))}}
+const when=x=>new Date(x.at).toLocaleString(LOC,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function hash(t){let h=2166136261;for(const c of 'duty:'+t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
+let admin=false;
+const locked=()=>!admin&&!!status().final;
+function drawAdm(){
+  $('adm').hidden=!admin;if(!admin){$('adm').replaceChildren();return}
+  const b=el('button','বের হোন');b.type='button';b.onclick=()=>{admin=false;render()};
+  $('adm').replaceChildren(el('div','🔓 ফাইনাল অনুমোদনকারী মোড চালু: সবকিছু এডিট করা যাবে।'),b);
+}
+function adminTools(box){
+  const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;box.append(b)};
+  const st=status();
+  box.append(el('h2','পূর্ণ নিয়ন্ত্রণ'));
+  btn('🗓️ হাজিরা দেখুন ও এডিট করুন',()=>enter(0));
+  btn('⚙️ বেতন, OT রেট ও সেটিংস বদলান',()=>$('set').click());
+  btn(st.first?'ফার্স্ট অ্যাপ্রুভ বাতিল করুন':'ফার্স্ট অ্যাপ্রুভ নিজে দিন',()=>{const a={...data[aid()]};
+    if(st.first){delete a.first;delete a.final;delete a.ok}else a.first={at:Date.now(),sig:stamp(),by:'final'};save(aid(),a)});
+  if((data.pins||{}).first)btn('ফার্স্ট অ্যাপ্রুভের PIN মুছে দিন',()=>{const p={...data.pins};delete p.first;save('pins',p)});
+}
+function drawPay(){
+  const s=S(),st=status(),box=el('div',null,'box');
+  $('t2').lastElementChild.textContent=(st.first?'✔ ':'')+'ফার্স্ট অ্যাপ্রুভ';$('t3').lastElementChild.textContent=(st.final?'✔ ':'')+'ফাইনাল অ্যাপ্রুভ';
+  box.append(el('h2','চূড়ান্ত বেতনের হিসাব'));
+  const eye=el('button',shown?'🙈 বেতন লুকান':'👁 বেতন দেখান');eye.type='button';eye.onclick=()=>{shown=!shown;drawPay()};box.append(eye);
+  const line=(l,v,c)=>{const r=el('div',null,'row'+(c?' '+c:''));r.append(el('span',l),el('span',v));box.append(r)};
+  line('ফার্স্ট অ্যাপ্রুভ',st.first?'✔ '+when(st.first)+(st.first.who?' · '+st.first.who:'')+(st.first.by?' (ফাইনাল অনুমোদনকারী)':''):'বাকি','ap');
+  line('ফাইনাল অ্যাপ্রুভ',st.final?'✔ '+when(st.final)+(st.final.who?' · '+st.final.who:''):'বাকি','ap');
+  if(st.stale)box.append(el('div','⚠ অনুমোদনের পর হিসাব বদলেছে, তাই আবার অ্যাপ্রুভ লাগবে।'));
+  if(!(+s.pay>0))box.append(el('div','“সেটিংস” থেকে মাসিক বেতন ও OT রেট দিন।'));
+  else if(st.final){const ot=otSum();
+    line('মাসিক বেতন',taka(+s.pay));
+    line('ওভারটাইম '+num(ot)+' ঘণ্টা × '+taka(+s.rate||0),taka(ot*(+s.rate||0)));
+    if(+s.cut>0)line('কর্তন / অগ্রিম','− '+taka(+s.cut));
+    line('মোট বেতন','৳ '+num(Math.round((+s.pay+ot*(+s.rate||0)-(+s.cut||0))*100)/100),'net');
+  }else box.append(el('div','দুজন অ্যাপ্রুভ করলে বেতনের হিসাব এখানে দেখা যাবে।'));
+  $('pay').replaceChildren(box);
+}
+function drawAppr(){
+  if(page!=1&&page!=2){$('appr').replaceChildren();return}
+  const role=page==1?'first':'final',name=page==1?'ফার্স্ট অ্যাপ্রুভ':'ফাইনাল অ্যাপ্রুভ';
+  const st=status(),pins=data.pins||{},box=el('div',null,'box');
+  const done=st[role];
+  box.append(el('h2',name),el('div','নিচের হাজিরা ও ওভারটাইম মিলিয়ে দেখুন।'));
+  const pin=label=>{const l=el('label',label),i=el('input');i.type='password';i.inputMode='numeric';i.autocomplete='off';l.append(i);box.append(l);return i};
+  const err=el('div');err.setAttribute('role','alert');
+  const p=pin(pins[role]?'আপনার PIN':'নতুন PIN ঠিক করুন (কমপক্ষে ৪ অঙ্ক)');
+  const p2=pins[role]?null:pin('PIN আবার লিখুন');
+  const word=(parent,label)=>{const l=el('label',label),i=el('input');i.type='text';i.autocomplete='off';l.append(i);parent.append(l);return i};
+  const rw=pins[role]?null:word(box,'রিকভারি শব্দ (PIN ভুলে গেলে লাগবে, মনে রাখুন)');
+  const b=el('button',done?'অ্যাপ্রুভ বাতিল করুন':pins[role]?name+' করুন':'PIN সেভ করুন',done?'':'go');b.type='button';
+  let block='';
+  if(!done){
+    if(role=='final'&&!st.first)block='আগে ফার্স্ট অ্যাপ্রুভ হতে হবে।';
+    else if(!(+S().pay>0))block='আগে “সেটিংস” থেকে মাসিক বেতন ও OT রেট দিন।';
+  }
+  const setting=!pins[role];
+  b.disabled=!ready||(!setting&&!!block);
+  b.onclick=()=>{
+    const v=p.value.trim();
+    if(setting){
+      if(v.length<4||v!==p2.value.trim()){err.textContent='দুই ঘরে একই PIN দিন, কমপক্ষে ৪ অঙ্ক।';return}
+      const other=role=='first'?'final':'first';
+      if(pins[other]===hash(v)){err.textContent='অন্যজনের থেকে আলাদা PIN দিন।';return}
+      const w=rw.value.trim().toLowerCase();
+      if(w.length<4){err.textContent='রিকভারি শব্দ দিন, কমপক্ষে ৪ অক্ষর।';return}
+      save('pins',{...pins,[role]:hash(v),[role+'R']:hash(w)});return;
+    }
+    if(hash(v)!==pins[role]){err.textContent='PIN ভুল।';return}
+    const a={...data[aid()]};
+    if(done){delete a[role];delete a.ok;if(role=='first')delete a.final}
+    else{a[role]={at:Date.now(),sig:stamp()};if(role=='first')delete a.final}
+    save(aid(),a);
+  };
+  box.append(b,err);
+  if(pins[role]){
+    const det=el('details'),er=el('div');er.setAttribute('role','alert');det.append(el('summary','PIN ভুলে গেছেন?'));
+    const secret=label=>{const i=word(det,label);i.type='password';return i};
+    const act=(text,fn)=>{const x=el('button',text);x.type='button';x.disabled=!ready;x.onclick=fn;det.append(x,er)};
+    if(pins[role+'R']){
+      const w=secret('রিকভারি শব্দ'),n1=secret('নতুন PIN (কমপক্ষে ৪ অঙ্ক)'),n2=secret('নতুন PIN আবার লিখুন');
+      act('নতুন PIN সেভ করুন',()=>{const v=n1.value.trim();
+        if(hash(w.value.trim().toLowerCase())!==pins[role+'R']){er.textContent='রিকভারি শব্দ ভুল।';return}
+        if(v.length<4||v!==n2.value.trim()){er.textContent='দুই ঘরে একই PIN দিন, কমপক্ষে ৪ অঙ্ক।';return}
+        if(pins[role=='first'?'final':'first']===hash(v)){er.textContent='অন্যজনের থেকে আলাদা PIN দিন।';return}
+        const a={...data[aid()]};delete a[role];if(role=='first')delete a.final;admin=false;
+        save('pins',{...pins,[role]:hash(v)});save(aid(),a);$('msg').textContent='নতুন PIN সেভ হয়েছে। আবার অ্যাপ্রুভ দিন।'});
+    }else{
+      det.append(el('div','আগে থেকে রিকভারি শব্দ ঠিক করে রাখুন। PIN মনে থাকতেই এটি করতে হবে।'));
+      const c=secret('এখনকার PIN'),w=word(det,'নতুন রিকভারি শব্দ (কমপক্ষে ৪ অক্ষর)');
+      act('রিকভারি শব্দ সেভ করুন',()=>{const v=w.value.trim().toLowerCase();
+        if(hash(c.value.trim())!==pins[role]){er.textContent='PIN ভুল।';return}
+        if(v.length<4){er.textContent='কমপক্ষে ৪ অক্ষর দিন।';return}
+        save('pins',{...pins,[role+'R']:hash(v)})});
+    }
+    box.append(det);
+  }
+  if(role=='first'&&done&&!st.final){const nx=el('button','এখন ফাইনাল অ্যাপ্রুভ দিন ›','go');nx.type='button';nx.onclick=()=>enter(2);box.append(el('div','ফার্স্ট অ্যাপ্রুভ হয়ে গেছে, ফাইনাল অ্যাপ্রুভ বাকি।'),nx)}
+  if(done)box.prepend(el('div','✔ অ্যাপ্রুভ হয়েছে: '+when(done)));
+  else if(block)box.append(el('div',block));
+  box.dataset.sec='ok';$('appr').replaceChildren(box);
+  if(role=='final'&&pins.final){
+    const more=el('div',null,'box');more.dataset.sec='full';
+    if(admin)adminTools(more);
+    else{
+      const l=el('label','সবকিছু দেখতে ও এডিট করতে ফাইনাল PIN দিন'),i=el('input');i.type='password';i.inputMode='numeric';i.autocomplete='off';l.append(i);
+      const b=el('button','🔓 পূর্ণ নিয়ন্ত্রণ খুলুন');b.type='button';const er=el('div');er.setAttribute('role','alert');
+      b.onclick=()=>{if(hash(i.value.trim())!==pins.final){er.textContent='PIN ভুল।';return}admin=true;render()};
+      more.append(l,b,er);
+    }
+    $('appr').append(more);
+  }
+}
+const pack=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unpack=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const RN={first:'ফার্স্ট অ্যাপ্রুভ',final:'ফাইনাল অ্যাপ্রুভ'};
+function panel(text,copyLabel){
+  const box=el('div'),t=el('textarea',text),note=el('div');t.rows=4;t.style.width='100%';t.readOnly=true;t.onfocus=()=>t.select();
+  const wa=el('a','WhatsApp-এ পাঠান');wa.href='https://wa.me/?text='+encodeURIComponent(text);wa.target='_blank';wa.rel='noopener';
+  wa.style.cssText='display:block;text-align:center;background:#1a7f45;color:#fff;padding:10px;border-radius:10px;text-decoration:none;margin-top:6px';
+  const c=el('button',copyLabel);c.type='button';
+  c.onclick=async()=>{try{await navigator.clipboard.writeText(text);note.textContent='কপি হয়েছে।'}catch(x){t.focus();t.select();note.textContent=document.execCommand('copy')?'কপি হয়েছে।':'লেখায় চেপে ধরে কপি করুন।'}};
+  box.append(t,wa,c,note);
+  if(navigator.share){const o=el('button','অন্য অ্যাপে শেয়ার করুন');o.type='button';o.onclick=()=>navigator.share({text}).catch(()=>{});box.insertBefore(o,c)}
+  return box;
+}
+function drawRemote(){
+  if(page!=1&&page!=2)return;
+  const role=page==1?'first':'final',st=status(),box=el('div',null,'box');box.dataset.sec='remote';
+  if(st[role])return;
+  box.append(el('h2','📱 অন্য ফোন থেকে অ্যাপ্রুভ'));
+  const block=role=='final'&&!st.first?'আগে ফার্স্ট অ্যাপ্রুভ হতে হবে।':!(+S().pay>0)?'আগে “সেটিংস” থেকে মাসিক বেতন ও OT রেট দিন।':'';
+  if(block){box.append(el('div',block));$('appr').append(box);return}
+  const msg=el('div');msg.setAttribute('role','alert');
+  const a=el('button','📤 অ্যাপ্রুভের লিংক পাঠান','go');a.type='button';a.disabled=!ready;
+  a.onclick=()=>{
+    if(!location.protocol.startsWith('http')){msg.textContent='অনলাইন লিংক থেকে অ্যাপ খুললে পাঠানো যাবে।';return}
+    const m=data[mid()]||{};
+    const rows=days().map(d=>{const e=m[key(d)]||{};return [key(d),e.in||'',e.out||'',otOf(d,e),e.lv||'']}).filter(r=>r[1]||r[2]||r[3]||r[4]);
+    const url=location.origin+location.pathname+'#r='+pack({k:key(cur).slice(0,7),role,h:hash(stamp()),rows});
+    msg.replaceChildren(panel(url,'লিংক কপি করুন'));
+  };
+  const l=el('label','অনুমোদন কোড এখানে পেস্ট করুন'),i=el('input');i.type='text';i.autocomplete='off';l.append(i);
+  const c=el('button','কোড যাচাই করুন');c.type='button';c.disabled=!ready;
+  c.onclick=()=>{
+    let o;try{o=unpack(i.value.trim().split(/\s+/).pop())}catch(x){}
+    if(!o||o.role!==role||!o.at){msg.textContent='কোডটি সঠিক নয়।';return}
+    if(o.k!==key(cur).slice(0,7)){msg.textContent='এটি অন্য মাসের কোড।';return}
+    if(o.h!==hash(stamp())){msg.textContent='হিসাব বদলে গেছে। নতুন লিংক পাঠান।';return}
+    const x={...data[aid()]};x[role]={at:o.at,sig:stamp(),who:String(o.who||'')};if(role=='first')delete x.final;save(aid(),x);
+  };
+  box.append(a,l,c,msg);$('appr').append(box);
+}
+// অনুমোদনকারীর ফোনে দেখার পাতা
+function review(){
+  if(location.hash.startsWith('#l=')){reviewLeave();return}
+  if(!location.hash.startsWith('#r='))return;
+  const main=document.querySelector('main'),view=el('main');view.dataset.raw='';main.hidden=true;main.after(view);
+  let o;try{o=unpack(location.hash.slice(3));if(!RN[o.role]||!Array.isArray(o.rows))throw 0}catch(x){view.append(el('p','লিংকটি সঠিক নয়। আবার পাঠাতে বলুন।'));return}
+  const box=el('div',null,'box');box.append(el('h2',RN[o.role]),el('div','মাস: '+o.k+' (আগের মাসের ২৬ থেকে ২৫ তারিখ)'));
+  const t=el('table'),line=(v,tag)=>{const r=el('tr');v.forEach(x=>r.append(el(tag||'td',x)));t.append(r)};
+  line(['তারিখ','ইন','আউট','OT'],'th');
+  const LN={half:'হাফ ডে',half_casual:'হাফ ডে ক্যাজুয়াল',half_sick:'হাফ ডে সিক',half_earned:'হাফ ডে আর্ন',sick:'অসুস্থ ছুটি',casual:'সাধারণ ছুটি',earned:'জমাকৃত ছুটি'};
+  let ot=0;o.rows.forEach(r=>{ot+=+r[3]||0;line([String(r[0]).slice(5)+(r[4]?' '+(LN[r[4]]||''):''),r[1]||'—',r[2]||'—',String(+r[3]||0)])});
+  box.append(t,el('h2','মোট ওভারটাইম: '+ot+' ঘণ্টা'));
+  const l=el('label','আপনার নাম'),n=el('input');n.type='text';l.append(n);
+  const b=el('button','✔ ঠিক আছে, অ্যাপ্রুভ করলাম','go'),msg=el('div');b.type='button';msg.setAttribute('role','alert');
+  b.onclick=()=>{
+    if(!n.value.trim()){msg.textContent='আগে নাম লিখুন।';return}
+    const code=pack({k:o.k,role:o.role,h:o.h,at:Date.now(),who:n.value.trim()});
+    msg.replaceChildren(el('div','নিচের কোডটি যিনি লিংক পাঠিয়েছেন তাঁকে ফেরত দিন:'),panel(code,'কোড কপি করুন'));
+  };
+  box.append(l,b,msg);view.append(box);
+}
+addEventListener('hashchange',()=>location.reload());
+function totals(){
+  const m=data[mid()]||{};let ot=0,off=0,work=0;const c={half:0,sick:0,casual:0,earned:0};
+  const rows=[];
+  days().forEach(d=>{const e=m[key(d)]||{};
+    const n=otOf(d,e);if(n||e.lv||e.in||e.out){const tr=el('tr');[full(d)+(isHalf(e.lv)?' (হাফ ডে)':''),...(e.lv&&!isHalf(e.lv)?[LV[e.lv],null]:[e.in||'—',e.out||'—']),num(n)].forEach(v=>{if(v===null)return;const td=el('td',v);if(e.lv&&v===LV[e.lv])td.colSpan=2;tr.append(td)});rows.push(tr)}
+    ot+=otOf(d,e);if(!e.lv&&e.in&&e.out&&!(e.in=='00:00'&&e.out=='00:00'))work++;if(isHalf(e.lv))work+=.5;if(d.getDay()==S().off)off++});
+  $('rows').replaceChildren(...rows);
+  $('total').textContent='এই মাসের মোট ওভারটাইম: '+num(Math.round(ot*100)/100)+' ঘণ্টা';
+  $('sum').replaceChildren(...[['ডিউটি করা দিন',work],['অসুস্থ ছুটি',tally(days(),m).sick],['সাধারণ ছুটি',tally(days(),m).casual],['জমাকৃত ছুটি',tally(days(),m).earned],['হাফ ডে',tally(days(),m).hd],['অফডে',off],['মোট ছুটি',tally(days(),m).total]].map(([l,v])=>{const x=el('div',l);x.prepend(el('b',num(v)));return x}));
+  const lv=days().filter(d=>(m[key(d)]||{}).lv);
+  $('leaves').replaceChildren(el('h2','ছুটির তালিকা'),...(lv.length?lv.map(d=>{const r=el('div',null,'row');r.append(el('span',full(d)),el('b',LV[m[key(d)].lv]));return r}):[el('div','এই মাসে কোনো ছুটি নেই।')]));
+  drawPay();drawAppr();drawRemote();drawAdm();drawEdit();sections();
+}
+const queue={};
+function snap(){const m=data[mid()]||{},o={};days().forEach(d=>{const e=m[key(d)]||{},n=otOf(d,e);if(e.in||e.out||n)o[key(d)]=[e.in||'',e.out||'',n]});return o}
+async function save(id,val,keep){
+  if(val&&id.startsWith('a-')&&id==aid()&&val.final)val={...val,ok:snap()};
+  data[id]=val;if(!keep)render();
+  try{
+    if(col){$('msg').textContent='সেভ হচ্ছে…';queue[id]=(queue[id]||Promise.resolve()).catch(()=>{}).then(()=>col.doc(id).set(data[id]));await queue[id]}
+    else if(!sup)localStorage.setItem('duty',JSON.stringify(data));
+    $('msg').textContent='সেভ হয়েছে।';
+  }catch(x){
+    if(col&&me&&!(await me.isOwner())){col=null;localOnly=true;try{localStorage.setItem('duty',JSON.stringify(data));localStorage.setItem('duty-local','1');$('msg').textContent='সেভ হয়েছে (শুধু এই ফোনে)।';return}catch(y){}}
+    $('msg').textContent=col?'⚠ সেভ হয়নি। ইন্টারনেট দেখে আবার লিখুন।':'⚠ এখানে সেভ করা যাচ্ছে না। অ্যাপের লিংক থেকে খুলুন।'}
+}
+function field(label,node,val){const l=el('label',label);if(val!=null)node.value=val;l.append(node);$('body').append(l);return node}
+function select(opts){const s=el('select');opts.forEach(([v,t])=>s.add(new Option(t,v)));return s}
+function open(title,done){$('dh').textContent=title;$('dlg').returnValue='';$('dlg').onclose=()=>{if($('dlg').returnValue=='ok')done()};history.pushState({d:1,s:document.body.classList.contains('home')?null:history.state&&history.state.s,n:depth()+1},'');$('dlg').showModal()}
+function editDay(d,e){
+  if(!ready)return;
+  if(locked()){$('msg').textContent='🔒 ফাইনাল অ্যাপ্রুভ হয়ে গেছে। শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।';scrollTo(0,0);return}
+  const id=mid();$('body').replaceChildren();
+  const isOff=d.getDay()==S().off;
+  const sp=field('দিনের ধরন',select([['0','সাধারণ দিন'],['1','বিশেষ দিন / দিবস (ডিউটি করলে OT)']]),special(d,e)?'1':'0');
+  const spn=field('দিবসের নাম',el('input'),special(d,e));spn.placeholder='যেমন: বিজয় দিবস';
+  const ot=field(isOff?'অফডেতে কত ঘণ্টা ডিউটি করলেন (পুরোটাই ওভারটাইম)':'ওভারটাইম (ঘণ্টা)',el('input'),otOf(d,e)||'');
+  const before=ot.value;ot.type='number';ot.min=0;ot.max=24;ot.step=1;
+  {
+    const q=el('div',null,'bar');
+    [8,12].forEach(h=>{const b=el('button',num(h)+' ঘণ্টা ডিউটি');b.type='button';b.onclick=()=>{ot.value=h};q.append(b)});
+    $('body').append(q);
+    const show=()=>{const on=sp.value=='1';q.style.display=isOff||on?'':'none';spn.parentNode.style.display=on?'':'none'};
+    sp.onchange=show;show();
+  }
+  
+  const note=field('নোট',el('input'),e.note||'');
+  let color=e.color||'';
+  const pick=el('input');pick.type='color';
+  const sw=el('div');sw.id='sw';
+  const mark=b=>{sw.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x==b))};
+  COL.forEach(c=>{const b=el('button');b.type='button';b.style.background=c;b.title=c;b.onclick=()=>{color=c;mark(b)};sw.append(b)});
+  const clr=el('button','রং মুছুন');clr.type='button';clr.onclick=()=>{color='';mark()};
+  $('body').append(el('div','রং'),sw,clr);
+  field('নিজের পছন্দের রং',pick,color||'#ffffff').oninput=()=>{color=pick.value;mark()};
+  open(d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}),()=>
+    save(id,{...data[id],[key(d)]:{...e,ot:e.lv&&ot.value===before?e.ot||0:+ot.value||0,man:ot.value===before?!!e.man:ot.value!=='',lv:e.lv||'',note:note.value.trim(),color,sp:sp.value=='1',spn:sp.value=='1'?spn.value.trim():''}}));
+}
+$('set').onclick=()=>{
+  if(!ready)return;
+  const s=S();$('body').replaceChildren();
+  const days7=W.map((w,i)=>[i,w]);
+  const off=field('অফডে',select(days7),s.off);
+  const std=el('input');std.type='number';std.min=0;std.max=24;std.step='any';
+  field('সাধারণ দিনে কত ঘণ্টার বেশি হলে OT',std,s.std??8);
+  const pc=el('input');pc.type='color';field('বিশেষ দিনের রং',pc,s.spc||SPC);
+  const money=(label,val)=>{const n=el('input');n.type='password';n.inputMode='decimal';n.autocomplete='off';field(label,n,val||'');
+    const x=el('button','👁 দেখান / লুকান');x.type='button';x.onclick=()=>{n.type=n.type=='password'?'text':'password'};n.parentNode.after(x);return n};
+  const pay=money('মাসিক বেতন (টাকা)',s.pay),rate=money('প্রতি ঘণ্টা OT রেট (টাকা)',s.rate),cut=money('কর্তন / অগ্রিম (প্রতি মাসে, না থাকলে খালি)',s.cut);
+  const ln=field('ভাষা / Language',select([['en','English'],['bn','বাংলা']]),s.lang||'en');ln.parentNode.dataset.raw='';
+  const th=field('থিমের রং',select([['green','সবুজ'],['blue','নীল'],['purple','বেগুনি'],['orange','কমলা'],['pink','গোলাপি'],['red','লাল'],['teal','ফিরোজা'],['sky','আকাশি'],['indigo','গাঢ় নীল'],['maroon','মেরুন'],['brown','বাদামি'],['gold','সোনালি'],['olive','জলপাই'],['gray','ধূসর'],['black','কালো']]),s.th||'green');
+  const wp=field('ওয়ালপেপার',select([['','সাদামাটা'],['sunset','সূর্যাস্ত'],['ocean','সমুদ্র'],['forest','বন'],['lavender','ল্যাভেন্ডার'],['rose','গোলাপ'],['aurora','রংধনু'],['dots','বিন্দু নকশা'],['stripes','দাগ নকশা']]),s.wp||'');
+  const mode=field('আলো',select([['','ফোনের মতো (অটো)'],['light','দিনের (সাদা)'],['dark','রাতের (কালো)']]),s.mode||'');
+  if((data.pins||{}).final&&!admin){[off,std,pay,rate,cut].forEach(x=>x.disabled=true);
+    $('body').prepend(el('div','🔒 অফডে, OT ও বেতন শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।'))}
+  addBackup();
+  setTabs([ln,th,wp,mode]);
+  open('সেটিংস',()=>save('settings',{...s,v2:1,off:+off.value,std:std.value===''?8:+std.value,spc:pc.value,pay:+pay.value||0,rate:+rate.value||0,cut:+cut.value||0,th:th.value,wp:wp.value,mode:mode.value,lang:ln.value}));
+};
+function setTabs(look){
+  const body=$('body'),groups=[['calc','🧮 হিসাব'],['look','🎨 চেহারা'],['bk','💾 ব্যাকআপ']];
+  [...body.children].forEach(c=>c.dataset.sec=c.classList.contains('box')?'bk':look.some(n=>c.contains(n))?'look':'calc');
+  look.forEach(n=>{let c=n.closest('#body>*');while(c&&c.nextElementSibling&&c.nextElementSibling.tagName!='LABEL'&&!c.nextElementSibling.classList.contains('box')){c=c.nextElementSibling;c.dataset.sec='look'}});
+  const row=el('div',null,'subs'),kids=[...body.children];
+  const pick=k=>{kids.forEach(c=>c.classList.toggle('off',c.dataset.sec!=k));[...row.children].forEach((b,i)=>b.setAttribute('aria-pressed',groups[i][0]==k))};
+  groups.forEach(([k,l])=>{const b=el('button',l);b.type='button';b.onclick=()=>pick(k);row.append(b)});
+  body.prepend(row);pick('calc');
+}
+function addBackup(){
+  const box=el('div',null,'box'),note=el('div');note.setAttribute('role','alert');
+  const down=el('button','⬇️ ব্যাকআপ নিন');down.type='button';
+  down.onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='duty-khata-backup-'+key(new Date())+'.json';document.body.append(a);a.click();a.remove();note.textContent='ব্যাকআপ ডাউনলোড হয়েছে।'};
+  const file=el('input');file.type='file';file.hidden=true;
+  const up=el('button','⬆️ ব্যাকআপ ফিরিয়ে আনুন');up.type='button';
+  up.onclick=()=>{if(sup)return;if((data.pins||{}).final&&!admin){note.textContent='ফিরিয়ে আনতে আগে ফাইনাল অনুমোদনকারী মোড চালু করুন।';return}file.value='';file.click()};
+  file.onchange=async()=>{
+    let o;try{o=JSON.parse(await file.files[0].text());
+      const all=Object.entries(o);if(!all.length||!all.every(([k,v])=>/^(settings|pins|[mar]-\d{4}-\d{2})$/.test(k)&&v&&typeof v=='object'))throw 0
+    }catch(x){note.textContent='এই ফাইলটি সঠিক ব্যাকআপ নয়।';return}
+    if(!confirm(tr('এখনকার সব ডাটা বদলে যাবে। চালিয়ে যাবেন?')))return;
+    try{if(col)await Promise.all(Object.entries(o).map(([k,v])=>col.doc(k).set(v)));else localStorage.setItem('duty',JSON.stringify(o))}catch(x){note.textContent='এখানে সেভ করা যাচ্ছে না। অ্যাপের লিংক থেকে খুলুন।';return}
+    data=o;$('dlg').close('x');render();$('msg').textContent='ব্যাকআপ ফিরিয়ে আনা হয়েছে।';if(document.body.classList.contains('home'))alert(tr('ব্যাকআপ ফিরিয়ে আনা হয়েছে।'));
+  };
+  box.append(el('b','ডাটা ব্যাকআপ'),down,up,file,note);$('body').append(box);
+}
+$('mon').onchange=$('yr').onchange=()=>{cur=new Date(+$('yr').value,+$('mon').value,1);render()};
+// ০ হাজিরা, ১ ফার্স্ট, ২ ফাইনাল, ৩ মোট হিসাব
+// ০ হাজিরা, ১ ফার্স্ট, ২ ফাইনাল, ৩ ওভারটাইম, ৫ ছুটি
+const picked={};
+let editKey='';
+function timeEditor(){
+  const ds=days(),keys=ds.map(key);
+  if(!keys.includes(editKey))editKey=keys.includes(key(now))?key(now):keys[0];
+  const i=keys.indexOf(editKey),row=$('list').children[i],ins=row?[...row.querySelectorAll('input')]:[];
+  const e=(data[mid()]||{})[editKey]||{},box=el('div',null,'box ted');
+  const field_=(label,type,val,off)=>{const l=el('label',label),n=el('input');n.type=type;n.value=val;n.disabled=off;l.append(n);box.append(l);return n};
+  const dt=field_('তারিখ লিখুন','date',editKey,false);dt.parentNode.className='wide';
+  dt.onchange=()=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(dt.value))return;const d=new Date(dt.value+'T00:00');
+    editKey=dt.value;cur=new Date(d.getFullYear(),d.getMonth()+(d.getDate()>25?1:0),1);render();
+    const r=$('list').children[days().map(key).indexOf(editKey)];if(r)r.scrollIntoView({block:'center'})};
+  ['ইন সময়','আউট সময়','OT (ঘণ্টা)'].forEach((label,n)=>{const x=ins[n];
+    const f=field_(label,n<2?'time':'number',x?x.value:'',!x||x.disabled);
+    if(x)f.onchange=()=>{x.value=f.value;x.onchange({target:x})}});
+  const c=el('button','↺ সময় মুছুন');c.type='button';c.disabled=!ins.length||ins[0].disabled||!(e.in||e.out||+e.ot);
+  c.onclick=()=>{ins[0].value='';ins[1].value='';ins[0].onchange({target:ins[0]})};
+  box.append(c);
+  if(locked())box.append(el('div','🔒 ফাইনাল অ্যাপ্রুভ হয়ে গেছে। শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।'));
+  else if(e.lv&&!ins.length)box.append(el('div','এই তারিখে ছুটি আছে।'));
+  return box;
+}
+function sections(){
+  const st=$('stick');st.replaceChildren();
+  if(page==0){st.append(timeEditor());return}
+  const one=q=>[...document.querySelectorAll(q)];
+  const defs={1:[['ok','✔ অ্যাপ্রুভ','#appr [data-sec=ok]'],['remote','📱 অন্য ফোন','#appr [data-sec=remote]'],['full','🔓 পূর্ণ নিয়ন্ত্রণ','#appr [data-sec=full]'],['pay','💰 বেতন','#pay'],['sum','📋 ছুটি সামারি','#sum'],['lv','🗒️ ছুটির তালিকা','#leaves'],['att','🗓️ হাজিরা','#total,#report table']],
+    3:[['pay','💰 বেতন','#pay'],['att','⏱️ ওভারটাইম','#total,#edit']],
+    5:[['form','➕ নতুন আবেদন','#edit>.lform'],['wait','⏳ অপেক্ষায়','#edit>[data-sec=wait]']],
+    6:[['sum','📊 সামারি','#edit>.counts'],['list','✅ অনুমোদিত ছুটি','#edit>[data-sec=list]']]};
+  const list=(defs[page==2?1:page]||[]).map(([k,l,q])=>({k,l,els:one(q)})).filter(x=>x.els.length);
+  if(list.length<2)return;
+  if(!list.some(x=>x.k==picked[page]))picked[page]=list[0].k;
+  const row=el('div',null,'subs');
+  const draw=()=>list.forEach((x,i)=>{x.els.forEach(e=>e.classList.toggle('off',x.k!=picked[page]));row.children[i].setAttribute('aria-pressed',x.k==picked[page])});
+  list.forEach(x=>{const b=el('button',x.l);b.type='button';b.onclick=()=>{picked[page]=x.k;draw();scrollTo(0,0)};row.append(b)});
+  st.append(row);draw();
+}
+const tab=n=>{page=n;const appr=n==1||n==2;
+  $('list').hidden=n!=0;$('nav').hidden=!(n==0||n==3||n==5||n==6);$('edit').hidden=!(n==3||n==5||n==6);
+  $('total').hidden=n==0||n>=5;$('report').hidden=!appr;$('pay').hidden=n==0||n>=5;$('appr').hidden=!appr;
+  document.querySelectorAll('.off').forEach(e=>e.classList.remove('off'));render();totals();scrollTo(0,0)};
+const rid=()=>'r-'+key(cur).slice(0,7);
+const dayName=k=>full(new Date(k+'T00:00'));
+function approveLeave(k,who,at){
+  const id=mid(),r={...data[rid()]},q=r[k];if(!q)return;
+  const e={...((data[id]||{})[k]||{}),lv:q.lv,lva:{at:at||Date.now(),who:who||''}};
+  if(isHalf(e.lv)){e.man=false;e.ot=0;if(e.in)e.out=addHalf(e.in)}
+  delete r[k];save(id,{...data[id],[k]:e},true);save(rid(),r);
+}
+function pinOk(v){const p=data.pins||{},h=hash(v.trim());return h===p.first||h===p.final}
+function drawLeave(m){
+  const out=[],off_=!ready||locked(),pins=data.pins||{},hasPin=!!(pins.first||pins.final);
+  const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.disabled=off_;b.onclick=fn;return b};
+  const msg=()=>{const x=el('div');x.setAttribute('role','alert');return x};
+  const form=el('div',null,'box lform'),list=days().filter(d=>!(m[key(d)]||{}).lv&&!(data[rid()]||{})[key(d)]);
+  const ds=select(list.map(d=>[key(d),full(d)+' '+W[d.getDay()]]));if(list.some(d=>key(d)==key(now)))ds.value=key(now);
+  const ts=select(['casual','sick','earned','half_casual','half_sick','half_earned'].map(k=>[k,LV[k]]));
+  const l1=el('label','তারিখ'),l2=el('label','ছুটির ধরন');l1.append(ds);l2.append(ts);
+  form.append(el('h2','ছুটির আবেদন'),l1,l2,btn('➕ আবেদন করুন',()=>{if(ds.value)save(rid(),{...data[rid()],[ds.value]:{lv:ts.value,at:Date.now()}})},'go'));
+  if(locked())form.append(el('div','🔒 ফাইনাল অ্যাপ্রুভ হয়ে গেছে। শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।'));
+  out.push(form);
+  Object.entries(data[rid()]||{}).sort().forEach(([k,q])=>{
+    const box=el('div',null,'box'),note=msg();
+    box.append(el('h2','⏳ অ্যাপ্রুভের অপেক্ষায়'),el('b',dayName(k)),el('div',LV[q.lv]));
+    if(hasPin){const l=el('label','অনুমোদনকারীর PIN'),i=el('input');i.type='password';i.inputMode='numeric';i.autocomplete='off';l.append(i);
+      box.append(l,btn('✔ অ্যাপ্রুভ করুন',()=>{if(pinOk(i.value))approveLeave(k);else note.textContent='PIN ভুল।'},'go'))}
+    box.append(btn('📤 অ্যাপ্রুভের লিংক পাঠান',()=>{
+      if(!location.protocol.startsWith('http')){note.textContent='অনলাইন লিংক থেকে অ্যাপ খুললে পাঠানো যাবে।';return}
+      note.replaceChildren(panel(location.origin+location.pathname+'#l='+pack({k,lv:q.lv,req:q.at}),'লিংক কপি করুন'))}));
+    const cl=el('label','অনুমোদন কোড এখানে পেস্ট করুন'),ci=el('input');ci.type='text';ci.autocomplete='off';cl.append(ci);
+    box.append(cl,btn('কোড যাচাই করুন',()=>{let o;try{o=unpack(ci.value.trim().split(/\s+/).pop())}catch(x){}
+      if(!o||o.k!==k||o.lv!==q.lv||o.req!==q.at||!o.at){note.textContent='কোডটি সঠিক নয়।';return}approveLeave(k,String(o.who||''),o.at)}),
+      btn('আবেদন বাতিল',()=>{const r={...data[rid()]};delete r[k];save(rid(),r)}),note);
+    box.dataset.sec='wait';out.push(box);
+  });
+  if(out.length==1){const none=el('div','অ্যাপ্রুভের অপেক্ষায় কোনো আবেদন নেই।','box');none.dataset.sec='wait';out.push(none)}
+  $('edit').replaceChildren(...out);
+}
+function drawRecord(m){
+  const out=[],c=tally(days(),m),off_=!ready||locked(),pins=data.pins||{},hasPin=!!(pins.first||pins.final);
+  const g=el('div',null,'counts');
+  [['অসুস্থ ছুটি',c.sick],['সাধারণ ছুটি',c.casual],['জমাকৃত ছুটি',c.earned],['হাফ ডে',c.hd],['মোট ছুটি',c.total]].forEach(([l,v])=>{const x=el('div',l);x.prepend(el('b',num(v)));g.append(x)});
+  const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.disabled=off_;b.onclick=fn;return b};
+  const done=days().filter(d=>(m[key(d)]||{}).lv),box=el('div',null,'box');
+  box.append(el('h2','✅ অনুমোদিত ছুটি'));
+  done.forEach(d=>{const e=m[key(d)],r=el('div',null,'lrow');
+    const t=el('div');t.append(el('b',full(d)),el('div',LV[e.lv]));
+    if(e.lva){const sm=el('small','✔ '+when(e.lva)+(e.lva.who?' · '+e.lva.who:''));t.append(sm)}
+    r.append(t,btn('বাতিল',()=>{
+      if(hasPin){const v=prompt(tr('অনুমোদনকারীর PIN'));if(v===null)return;if(!pinOk(v)){alert(tr('PIN ভুল।'));return}}
+      else if(!confirm(tr('এই ছুটি বাতিল করবেন?')))return;
+      const x={...e};delete x.lv;delete x.lva;save(mid(),{...data[mid()],[key(d)]:x})}));
+    box.append(r)});
+  box.dataset.sec='list';
+  if(done.length)out.push(g,box);else out.push(el('div','এখনো কোনো অনুমোদিত ছুটি নেই।','box'));
+  $('edit').replaceChildren(...out);
+}
+function reviewLeave(){
+  const main=document.querySelector('main'),view=el('main');view.dataset.raw='';main.hidden=true;main.after(view);
+  let o;try{o=unpack(location.hash.slice(3));if(!LV[o.lv]||!/^\d{4}-\d{2}-\d{2}$/.test(o.k))throw 0}catch(x){view.append(el('p','লিংকটি সঠিক নয়। আবার পাঠাতে বলুন।'));return}
+  const box=el('div',null,'box');box.append(el('h2','ছুটির আবেদন'),el('div','তারিখ: '+o.k),el('div','ধরন: '+LV[o.lv]));
+  const l=el('label','আপনার নাম'),n=el('input'),msg=el('div');n.type='text';l.append(n);msg.setAttribute('role','alert');
+  const b=el('button','✔ ছুটি অ্যাপ্রুভ করলাম','go');b.type='button';
+  b.onclick=()=>{if(!n.value.trim()){msg.textContent='আগে নাম লিখুন।';return}
+    msg.replaceChildren(el('div','নিচের কোডটি আবেদনকারীকে ফেরত দিন:'),panel(pack({k:o.k,lv:o.lv,req:o.req,who:n.value.trim(),at:Date.now()}),'কোড কপি করুন'))};
+  box.append(l,b,msg);view.append(box);
+}
+function drawEdit(){
+  if(page!=3&&page!=5&&page!=6){$('edit').replaceChildren();return}
+  const m=data[mid()]||{},off_=!ready||locked(),out=[];
+  if(page==5){drawLeave(m);return}
+  if(page==6){drawRecord(m);return}
+  const okd=(data[aid()]||{}).ok||(status().final?snap():{}),cur_=snap();
+  let sum=0;
+  days().forEach(d=>{const k=key(d),v=cur_[k];if(!v||JSON.stringify(okd[k])!==JSON.stringify(v))return;
+    sum+=v[2];const row=el('div',null,'box erow');
+    const h=el('div');h.append(el('b',full(d)),' '+W[d.getDay()]);
+    const g=el('div',null,'boxes');[['ইন সময়',v[0]||'—'],['আউট সময়',v[1]||'—'],['OT (ঘণ্টা)',num(v[2])]].forEach(([l,x])=>{const c=el('div');c.append(el('small',l),el('b',x));g.append(c)});
+    row.append(h,g);out.push(row)});
+  if(!out.length)out.push(el('div','এখনো কোনো অনুমোদিত হাজিরা নেই।','box'));
+  $('total').textContent='অনুমোদিত ওভারটাইম: '+num(sum)+' ঘণ্টা';
+  $('edit').replaceChildren(...out);
+}
+const depth=()=>(history.state&&history.state.n)||0;
+function show(n){
+  document.body.classList.remove('home','sharing');
+  if(n==4){document.body.classList.add('sharing');helpView()}
+  else tab(n);
+}
+function enter(n){history.pushState({s:n,n:depth()+1},'');show(n);scrollTo(0,0)}
+function home(){document.body.classList.add('home');document.body.classList.remove('sharing');tab(3);scrollTo(0,0)}
+$('t1').onclick=()=>enter(0);$('t2').onclick=()=>enter(1);$('t3').onclick=()=>enter(2);$('t4').onclick=()=>enter(3);$('t5').onclick=()=>enter(5);$('t6').onclick=()=>enter(6);
+$('back').onclick=()=>history.back();
+$('homebtn').onclick=()=>history.go(-(depth()||1));
+addEventListener('popstate',()=>{
+  if($('dlg').open){$('dlg').close('x')}
+  const t=history.state;if(t&&t.s!=null)show(t.s);else home();
+});
+$('dlg').addEventListener('close',()=>{if(history.state&&history.state.d)history.back()});
+let sup=null;
+const clone=o=>JSON.parse(JSON.stringify(o));
+function sendFile(obj,name,note){
+  const text=JSON.stringify(obj),file=new File([text],name,{type:'text/plain'});
+  const download=()=>{const a=el('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();note.textContent='ফাইলটি ডাউনলোড হয়েছে। WhatsApp-এ পাঠিয়ে দিন।'};
+  if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(x=>{if(x.name!='AbortError')download()});else download();
+}
+function helpView(){
+  const box=$('sharebox'),note=el('div'),file=el('input');note.setAttribute('role','alert');file.type='file';file.hidden=true;
+  const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
+  const l=el('label','কী সমস্যা হচ্ছে লিখুন'),t=el('textarea');t.rows=3;t.style.width='100%';l.append(t);
+  const send=btn('📤 সাহায্য ফাইল পাঠান',()=>{
+    const d=clone(data);delete d.pins;if(d.settings){delete d.settings.pay;delete d.settings.rate;delete d.settings.cut}
+    const no=String(Math.floor(100000+Math.random()*900000));
+    sendFile({dk:'help',no,note:t.value,data:d},'duty-khata-help-'+no+'.txt',note);
+    const n=el('b',no);n.dataset.raw='';num_.replaceChildren(el('span','সাহায্য নম্বর: '),n)},'go');
+  const num_=el('div');
+  const open_=btn('📥 পাওয়া ফাইল খুলুন',()=>{file.value='';file.click()});
+  file.onchange=async()=>{
+    try{const o=JSON.parse(await file.files[0].text());
+      const good=d=>d&&typeof d=='object'&&Object.entries(d).every(([k,v])=>/^(settings|pins|[mar]-\d{4}-\d{2})$/.test(k)&&v&&typeof v=='object');
+      if(o.dk=='help'&&good(o.data))startSupport(o);else if(o.dk=='fix'&&good(o.data)&&good(o.base))applyFix(o,note);else throw 0
+    }catch(x){note.textContent='এই ফাইলটি সঠিক নয়।'}};
+  box.replaceChildren(el('h2','🆘 সাহায্য'),el('div','ফাইলে আপনার হাজিরা ও ছুটির তথ্য যাবে। বেতন ও PIN যাবে না।'),l,send,num_,open_,file,note);
+  let prev=null;try{prev=JSON.parse(localStorage.getItem('duty-prev'))}catch(x){}
+  if(prev)box.append(btn('↩️ শেষ ঠিক করাটি ফিরিয়ে নিন',()=>{
+    if(!confirm(tr('আগের অবস্থায় ফিরে যাবেন?')))return;
+    Object.entries(prev).forEach(([k,v])=>save(k,v,true));localStorage.removeItem('duty-prev');render();helpView()}));
+}
+function startSupport(o){
+  if(!confirm(tr('ব্যবহারকারীর তথ্য সাময়িকভাবে খুলবে। আপনার নিজের তথ্য বদলাবে না।')))return;
+  sup={no:String(o.no||''),base:clone(o.data)};col=null;data=clone(o.data);admin=true;
+  const bar=el('div');bar.id='supbar';
+  const who=el('div',sup.no+(o.note?' · '+String(o.note).slice(0,200):''));who.dataset.raw='';
+  const note=el('div');note.setAttribute('role','alert');
+  const b1=el('button','📤 ঠিক করা ফাইল পাঠান');b1.type='button';b1.onclick=()=>sendFile({dk:'fix',no:sup.no,base:sup.base,data},'duty-khata-fix-'+(sup.no.replace(/\D/g,'')||'0')+'.txt',note);
+  const b2=el('button','✖ সাপোর্ট বন্ধ');b2.type='button';b2.onclick=()=>location.reload();
+  bar.append(el('b','🛠️ সাপোর্ট মোড'),who,b1,b2,note);document.body.append(bar);document.body.style.paddingBottom='200px';
+  render();history.back();
+}
+function applyFix(o,note){
+  const T=/^(\d{2}:\d{2})?$/,next={},prev={},dates=[];let skipped=0;
+  const pick=e=>JSON.stringify([e.in||'',e.out||'',+e.ot||0,!!e.man]);
+  new Set([...Object.keys(o.base),...Object.keys(o.data)].filter(k=>k[0]=='m')).forEach(id=>{
+    const a=o.base[id]||{},b=o.data[id]||{};
+    new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;
+      const x=a[k]||{},y=b[k]||{};if(pick(x)==pick(y))return;
+      if(!admin&&(data['a-'+id.slice(2)]||{}).final){skipped++;return}
+      if(!T.test(y.in||'')||!T.test(y.out||''))throw 0;
+      next[id]=next[id]||{...data[id]};prev[id]=prev[id]||clone(data[id]||{});
+      next[id][k]={...next[id][k],in:y.in||'',out:y.out||'',ot:Math.max(0,Math.min(24,Math.floor(+y.ot||0))),man:!!y.man};dates.push(k)})});
+  const look={};['th','wp','mode','lang'].forEach(f=>{const v=(o.data.settings||{})[f];
+    if(typeof v=='string'&&/^[a-z_]{0,12}$/.test(v)&&v!==((o.base.settings||{})[f]))look[f]=v});
+  if(Object.keys(look).length){prev.settings=clone(S());next.settings={...S(),...look}}
+  const locked_=skipped?'\n'+tr('ফাইনাল অ্যাপ্রুভ হওয়া মাস বাদ থাকবে।'):'';
+  if(!Object.keys(next).length){note.textContent=skipped?'ফাইনাল অ্যাপ্রুভ হওয়া মাস বাদ থাকবে।':'ফাইলে কোনো পরিবর্তন নেই।';return}
+  if(!confirm(tr('এই পরিবর্তনগুলো বসাবেন?')+'\n'+dates.sort().join(', ')+locked_))return;
+  localStorage.setItem('duty-prev',JSON.stringify(prev));
+  Object.entries(next).forEach(([k,v])=>save(k,v,true));render();helpView();$('msg').textContent='পরিবর্তন বসানো হয়েছে।';alert(tr('পরিবর্তন বসানো হয়েছে।'));
+}
+$('help').onclick=()=>{if(ready)enter(4)};
+$('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
+$('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
+function start(msg){
+  ready=true;$('msg').textContent=msg;render();
+}
+let localOnly=false,me=null;
+function local(msg){
+  localOnly=true;col=null;
+  try{data=JSON.parse(localStorage.getItem('duty'))||{};localStorage.setItem('duty',JSON.stringify(data))}catch(x){msg='⚠ এখানে লিখলে সেভ থাকবে না। অ্যাপের লিংক থেকে খুলুন।'}
+  start(msg);
+}
+history.replaceState(null,'');document.body.classList.add('home');tab(3);
+review();
+(async()=>{
+  render();
+  const slow=setTimeout(()=>{if(!ready)local('অনলাইন তথ্য আনা যায়নি। এখন লিখলে শুধু এই ডিভাইসে থাকবে।')},6000);
+  try{
+    const db=window.claude&&await window.claude.use('db'),user=db&&await window.claude.use('user');
+    if(localOnly)return;
+    me=user;
+    let phone=false;try{phone=localStorage.getItem('duty-local')=='1'}catch(x){}
+    if(phone){clearTimeout(slow);local('তথ্য শুধু এই ফোনে থাকবে।');return}
+    if(db&&user){
+      const c=db.collection('data/users/'+await user.id());
+      if(localOnly)return;
+      col=c;
+      col.onSnapshot(q=>{
+        if(localOnly)return;
+        if(!ready&&q.metadata&&q.metadata.fromCache&&!q.docs.length)return;
+        clearTimeout(slow);
+        data={};q.docs.forEach(x=>data[x.id]={...x.data()});
+        if(ready&&$('list').contains(document.activeElement))return;
+        start('ইন ও আউট ঘরে সময় দিন, অন্য তথ্যের জন্য তারিখে চাপ দিন।');
+      },()=>{clearTimeout(slow);local('অনলাইন তথ্য আনা যায়নি। এখন লিখলে শুধু এই ডিভাইসে থাকবে।')});
+    }else{clearTimeout(slow);local('তথ্য শুধু এই ডিভাইসে থাকবে।')}
+  }catch(x){clearTimeout(slow);local('তথ্য শুধু এই ডিভাইসে থাকবে।')}
+})();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>

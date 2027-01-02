@@ -82,7 +82,7 @@ body:not(.home) #top,body:not(.home) .mods{display:none!important}
 @media(min-width:900px){
 main{max-width:none;padding:24px 40px}
 #top{margin:-24px -40px 0;padding:12px 40px}
-.mods{grid-template-columns:repeat(8,1fr);margin:0 -40px;padding:20px 40px 40px;min-height:calc(100vh - 56px);align-content:start}
+.mods{grid-template-columns:repeat(5,1fr);margin:0 -40px;padding:20px 40px 40px;min-height:calc(100vh - 56px);align-content:start}
 .mods svg{width:64px;height:64px}
 .mods button{font-size:1rem}
 #list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
@@ -129,13 +129,18 @@ body.sharing #stick{display:none}
 #stick .subs,#body>.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#stick .subs button,#body>.subs button{flex:1 0 auto;width:auto;margin:0;padding:5px 10px;font-size:.8rem;border-radius:999px}
 #stick .subs button[aria-pressed="true"],#body>.subs button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
 .off{display:none!important}
+#list .day .boxes{pointer-events:none}#list .day .boxes input{border-style:solid;opacity:.85}
+.lqsubs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.lqsubs button{flex:1 0 auto;width:auto!important;margin:0!important;padding:6px 10px;border-radius:999px;font-size:.85rem}
+.lqsubs button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}.lqbig{font-size:1.15rem;font-weight:700;margin:4px 0}
+.lq{border-top:1px solid #8884;padding:8px 0}.lq>b{display:block}
+.xrow{display:flex;gap:8px;align-items:center;border-top:1px solid #8884;padding:6px 0}.xrow>div{flex:1;min-width:0}.xrow small{display:block}.xrow button{width:auto!important;flex:none;margin:0!important;padding:4px 10px}.xrow>span{white-space:nowrap}
 .ted{display:grid;grid-template-columns:1fr 1fr .6fr;gap:4px 6px}.ted .wide,.ted>button,.ted>div{grid-column:1/-1}.ted label{margin:0}.ted input{min-width:0;width:100%;margin:0;padding:5px}.ted>button{margin:2px 0 0;padding:5px}
-#supbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:3px solid var(--acc);padding:8px 12px;font-size:.85rem}#supbar button{margin:4px 6px 0 0;width:auto;padding:6px 10px}
+#supbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:3px solid var(--acc);max-height:45vh;overflow:auto;padding:8px 12px;font-size:.85rem}#supbar button{margin:4px 6px 0 0;width:auto;padding:6px 10px}
 .lform{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.lform h2,.lform>button,.lform>div{grid-column:1/-1}#top2 .lform h2{font-size:1rem;margin:0}
 .lform label{margin:0;min-width:0}.lform select{width:100%;min-width:0}.lform>button{width:100%;padding:6px}
 @media(max-height:500px){#top2{position:static}}
 </style></head><body><main>
-<div id="top">ডিউটি খাতা</div><nav class="mods"><div id="crumb">🏠 <span>হোম</span> / <span>মডিউল</span></div><button type="button" id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>হাজিরা এন্ট্রি</span></button><button type="button" id="t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10H11zM14 2v8h8a8 8 0 0 0-8-8z"/></svg><span>ওভারটাইম</span></button><button type="button" id="t5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg><span>ছুটির আবেদন</span></button><button type="button" id="t6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 7h8M8 12h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>ছুটির সামারি</span></button><button type="button" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="var(--bg)" stroke-width="2.5"/></svg><span>ফার্স্ট অ্যাপ্রুভ</span></button><button type="button" id="t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z"/><path d="M12 8v8M5 16v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>ফাইনাল অ্যাপ্রুভ</span></button><button type="button" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9.5a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.700" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17.500" r="1.3"/></svg><span>সাহায্য</span></button><button type="button" id="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5M4 4l4 4M16 16l4 4M20 4l-4 4M8 16l-4 4" stroke="currentColor" stroke-width="3"/></svg><span>সেটিংস ও ব্যাকআপ</span></button></nav><div id="top2"><div id="backbar"><button id="back" type="button">‹ <span>ব্যাক</span></button><button id="homebtn" type="button">🏠 <span>হোম</span></button></div><div class="bar" id="nav" hidden><button id="prev" aria-label="আগের">‹</button><span><select id="mon" aria-label="মাস"></select> <select id="yr" aria-label="বছর"></select></span><button id="next" aria-label="পরের">›</button></div><p id="title" style="text-align:center;margin:4px 0"></p><div id="stick"></div></div><div id="adm" class="box" hidden></div>
+<div id="top">ডিউটি খাতা</div><nav class="mods"><div id="crumb">🏠 <span>হোম</span> / <span>মডিউল</span></div><button type="button" id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>হাজিরা এন্ট্রি</span></button><button type="button" id="t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10H11zM14 2v8h8a8 8 0 0 0-8-8z"/></svg><span>ওভারটাইম</span></button><button type="button" id="t7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v14H3zM3 10h18" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="15" r="1.8"/></svg><span>আমার খরচ</span></button><button type="button" id="t8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 6l1.8 3.8 4.2.5-3 3 .8 4.2-3.8-2-3.8 2 .8-4.2-3-3 4.2-.5z"/></svg><span>গ্র্যান্ড সালারি</span></button><button type="button" id="t5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg><span>ছুটির আবেদন</span></button><button type="button" id="t6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 7h8M8 12h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>ছুটির সামারি</span></button><button type="button" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="var(--bg)" stroke-width="2.5"/></svg><span>ফার্স্ট অ্যাপ্রুভ</span></button><button type="button" id="t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z"/><path d="M12 8v8M5 16v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>ফাইনাল অ্যাপ্রুভ</span></button><button type="button" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9.5a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.700" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17.500" r="1.3"/></svg><span>সাহায্য</span></button><button type="button" id="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5M4 4l4 4M16 16l4 4M20 4l-4 4M8 16l-4 4" stroke="currentColor" stroke-width="3"/></svg><span>সেটিংস ও ব্যাকআপ</span></button></nav><div id="top2"><div id="backbar"><button id="back" type="button">‹ <span>ব্যাক</span></button><button id="homebtn" type="button">🏠 <span>হোম</span></button></div><div class="bar" id="nav" hidden><button id="prev" aria-label="আগের">‹</button><span><select id="mon" aria-label="মাস"></select> <select id="yr" aria-label="বছর"></select></span><button id="next" aria-label="পরের">›</button></div><p id="title" style="text-align:center;margin:4px 0"></p><div id="stick"></div></div><div id="adm" class="box" hidden></div>
 
 
 <p id="msg">তথ্য আনা হচ্ছে…</p><div id="total" hidden></div><div id="pay" hidden></div><div id="appr" hidden></div><div id="list"></div><div id="edit"></div><div id="sharebox" class="box"></div>
@@ -172,7 +177,7 @@ const EN={
 'থিমের রং':'Theme colour','সবুজ':'Green','নীল':'Blue','বেগুনি':'Purple','কমলা':'Orange','গোলাপি':'Pink','আলো':'Display mode','ফোনের মতো (অটো)':'Same as phone (auto)','দিনের (সাদা)':'Light','রাতের (কালো)':'Dark','অফডে, OT ও বেতন শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।':'Only the final approver can change off day, OT and salary.',
 'রিপোর্ট কপি হয়েছে। এখন WhatsApp-এ পেস্ট করুন।':'Report copied. Paste it into WhatsApp.','লেখাটি কপি করুন':'Copy the text',
 'অনলাইন তথ্য আনা যায়নি। এখন লিখলে শুধু এই ডিভাইসে থাকবে।':'Could not load online data. Entries will stay on this device only.','এখানে লিখলে সেভ থাকবে না। অ্যাপের লিংক থেকে খুলুন।':'Entries here will not be saved. Open from the app link.','তথ্য শুধু এই ফোনে থাকবে।':'Data stays on this phone only.','তথ্য শুধু এই ডিভাইসে থাকবে।':'Data stays on this device only.','ইন ও আউট ঘরে সময় দিন, অন্য তথ্যের জন্য তারিখে চাপ দিন।':'Enter in and out times; tap a date for more.',
-'কভার ছবি: ভোরের আকাশ, কারখানা, ঘড়ি ও ক্যালেন্ডার':'Cover picture: dawn sky, factory, clock and calendar','ঘণ্টা':'hours','ডিউটি':'duty','ফিরে যান':'Back','ব্যাক':'Back',"তারিখ লিখুন":"Enter date","এই তারিখে ছুটি আছে।":"There is leave on this date.","সাহায্য":"Help","🆘 সাহায্য":"🆘 Help","কী সমস্যা হচ্ছে লিখুন":"Describe the problem","📤 সাহায্য ফাইল পাঠান":"📤 Send help file","সাহায্য নম্বর: ":"Help number: ","📥 পাওয়া ফাইল খুলুন":"📥 Open a received file","ফাইলে আপনার হাজিরা ও ছুটির তথ্য যাবে। বেতন ও PIN যাবে না।":"The file carries your attendance and leave data. Salary and PINs are not included.","এই ফাইলটি সঠিক নয়।":"This file is not valid.","ফাইলটি ডাউনলোড হয়েছে। WhatsApp-এ পাঠিয়ে দিন।":"The file was downloaded. Send it on WhatsApp.","↩️ শেষ ঠিক করাটি ফিরিয়ে নিন":"↩️ Undo the last fix","আগের অবস্থায় ফিরে যাবেন?":"Go back to the previous state?","ব্যবহারকারীর তথ্য সাময়িকভাবে খুলবে। আপনার নিজের তথ্য বদলাবে না।":"The user's data will open temporarily. Your own data will not change.","📤 ঠিক করা ফাইল পাঠান":"📤 Send fixed file","✖ সাপোর্ট বন্ধ":"✖ Close support","🛠️ সাপোর্ট মোড":"🛠️ Support mode","ফাইলে কোনো পরিবর্তন নেই।":"The file has no changes.","এই পরিবর্তনগুলো বসাবেন?":"Apply these changes?","পরিবর্তন বসানো হয়েছে।":"Changes applied.",'✔ অ্যাপ্রুভ':'✔ Approve','📱 অন্য ফোন':'📱 Other phone','🔓 পূর্ণ নিয়ন্ত্রণ':'🔓 Full control','🗒️ ছুটির তালিকা':'🗒️ Leave list','🗓️ হাজিরা':'🗓️ Attendance','⏱️ ওভারটাইম':'⏱️ Overtime','➕ নতুন আবেদন':'➕ New application','⏳ অপেক্ষায়':'⏳ Pending','📊 সামারি':'📊 Summary','🧮 হিসাব':'🧮 Calculation','🎨 চেহারা':'🎨 Appearance','💾 ব্যাকআপ':'💾 Backup','অ্যাপ্রুভের অপেক্ষায় কোনো আবেদন নেই।':'No application is waiting for approval.','💰 বেতন':'💰 Salary','📋 ছুটি সামারি':'📋 Leave Summary','📋 ছুটির সামারি দেখুন':'📋 View Leave Summary','ছুটির সামারি':'Leave Summary','অনুমোদিত ওভারটাইম':'Approved overtime','এখনো কোনো অনুমোদিত হাজিরা নেই।':'No approved attendance yet.','হাফ ডে ক্যাজুয়াল লিভ':'Half-day casual leave','হাফ ডে সিক লিভ':'Half-day sick leave','হাফ ডে আর্ন লিভ':'Half-day earned leave','ছুটির আবেদন':'Leave application','ছুটির ধরন':'Leave type','➕ আবেদন করুন':'➕ Apply','অ্যাপ্রুভের অপেক্ষায়':'Waiting for approval','⏳ অ্যাপ্রুভের অপেক্ষায়':'⏳ Waiting for approval','অনুমোদনকারীর PIN':'Approver PIN','✔ অ্যাপ্রুভ করুন':'✔ Approve','আবেদন বাতিল':'Cancel application','✅ অনুমোদিত ছুটি':'✅ Approved leave','এখনো কোনো অনুমোদিত ছুটি নেই।':'No approved leave yet.','এই ছুটি বাতিল করবেন?':'Cancel this leave?','লাল':'Red','ফিরোজা':'Teal','আকাশি':'Sky blue','গাঢ় নীল':'Indigo','মেরুন':'Maroon','বাদামি':'Brown','সোনালি':'Gold','জলপাই':'Olive','ধূসর':'Grey','কালো':'Black','সূর্যাস্ত':'Sunset','সমুদ্র':'Ocean','বন':'Forest','ল্যাভেন্ডার':'Lavender','গোলাপ':'Rose','রংধনু':'Rainbow','বিন্দু নকশা':'Dots','দাগ নকশা':'Stripes','ওয়ালপেপার':'Wallpaper','সাদামাটা':'Plain','ডিউটি খাতা':'Duty Khata','হোম':'Home','মডিউল':'Modules','ওভারটাইম ও ছুটি':'Overtime & Leave','রিপোর্ট শেয়ার':'Share Report','সেটিংস ও ব্যাকআপ':'Settings & Backup','অন্য অ্যাপে শেয়ার করুন':'Share with another app','WhatsApp-এ পাঠান':'Send on WhatsApp','লিংক কপি করুন':'Copy link','কপি হয়েছে।':'Copied.','লেখায় চেপে ধরে কপি করুন।':'Press and hold the text to copy it.',
+'কভার ছবি: ভোরের আকাশ, কারখানা, ঘড়ি ও ক্যালেন্ডার':'Cover picture: dawn sky, factory, clock and calendar','ঘণ্টা':'hours','ডিউটি':'duty','ফিরে যান':'Back','ব্যাক':'Back',"অন্যের তথ্য খুলে ঠিক করতে OK চাপুন। আপনার নিজের তথ্য বদলাবে না।":"Press OK to open and fix the other person’s data. Your own data will not change.","এই কোডে কোনো হাজিরা বা ছুটির তথ্য নেই। যার ফোনে সমস্যা, তাঁর ফোনে কোড তৈরি করতে হবে।":"This code has no attendance or leave data. Create it on the phone that has the problem.","ফার্স্ট অ্যাপ্রুভ পেজে যান":"Go to First Approval","প্রভিডেন্ট ফান্ড (ফাইনাল অ্যাপ্রুভে কাটবে)":"Provident fund (due at Final Approval)","“কোড কপি করুন” চেপে WhatsApp-এ পেস্ট করে পাঠিয়ে দিন।":"Tap “Copy code”, then paste it in WhatsApp and send.","পাওয়া কোড এখানে পেস্ট করুন":"Paste the received code here","📤 সাহায্য কোড তৈরি করুন":"📤 Create help code","📥 কোড খুলুন":"📥 Open code","কোডটি সঠিক নয় বা পুরোটা কপি হয়নি।":"The code is not valid or was not copied fully.","কোডে আপনার হাজিরা ও ছুটির তথ্য যাবে। বেতন ও PIN যাবে না।":"The code carries your attendance and leave data. Salary and PINs are not included.","📤 ঠিক করা কোড তৈরি করুন":"📤 Create fixed code","ব্যালেন্স":"Balance","বছরে প্রাপ্য ছুটি":"Leave Entitled","আগের বছর থেকে আনা EL: ":"EL carried forward: ","আগের বছর থেকে আনা EL (প্রাপ্যের মধ্যে ধরা)":"EL carried forward (included in entitled)","আগের বছর থেকে আনা":"Carried forward","📋 সারাংশ":"📋 Summary","✏️ পরিবর্তন":"✏️ Edit","☁️ Google Drive-এ রাখুন":"☁️ Save to Google Drive","তালিকা থেকে “Drive” বেছে নিয়ে সেভ করুন।":"Pick “Drive” from the list and save.","শেয়ার করা যায়নি। অনলাইন লিংক থেকে অ্যাপ খুলে আবার চেষ্টা করুন।":"Could not share. Open the app from its online link and try again.","আগে “ফাইনাল অ্যাপ্রুভ” পেজে ফাইনাল PIN সেট করুন। তারপর বেতন দেখা যাবে।":"First set the Final PIN on the Final Approval page. Then salary can be shown.","ফাইনাল PIN দিন":"Enter the Final PIN","খুলুন":"Open","PIN ভুল হয়েছে।":"Wrong PIN.","📒 ব্যালেন্স":"📒 Balance","ছুটির ব্যালেন্স ":"Leave balance ","বছরে মোট":"Yearly total","কাটানো হয়েছে":"Taken","বাকি আছে":"Remaining","ফার্স্ট ও ফাইনাল অ্যাপ্রুভ দুটোই হলে ছুটি ব্যালেন্স থেকে কাটে।":"Leave is deducted once both First and Final Approval are done.","✏️ বছরের ছুটি পরিবর্তন":"✏️ Change yearly leave","গ্র্যান্ড সালারি":"Grand Salary","দুজন অ্যাপ্রুভ করলে গ্র্যান্ড সালারি এখানে দেখা যাবে।":"Grand Salary appears here after both approvals.","প্রভিডেন্ট ফান্ডে মোট জমা":"Provident fund balance","আগের জমা":"Opening balance","মোট জমা":"Total saved","প্রতি মাসে প্রভিডেন্ট ফান্ড (টাকা)":"Provident fund per month (Tk)","ফান্ডে আগের জমা (টাকা, না থাকলে খালি)":"Fund opening balance (Tk, blank if none)","হিসাব: গ্র্যান্ড সালারি = মোট বেতন − সাবসিডি ফুড − ক্যান্টিন − দোকান − প্রভিডেন্ট ফান্ড":"Formula: Grand Salary = total salary − subsidy food − canteen − shop − provident fund","আমার খরচ":"My Expenses","এই মাসের মোট খরচ":"This month's expenses","সাবসিডি ফুড":"Subsidy Food","ক্যান্টিন বিল":"Canteen bill","কোম্পানির দোকান":"Company shop","প্রভিডেন্ট ফান্ড":"Provident fund","মোট খরচ":"Total expenses","ডিউটির দিন":"Duty days","✏️ পরিবর্তন সেভ করুন":"✏️ Save change","প্রতি খাবারের দাম (টাকা)":"Price per meal (Tk)","প্রতি মাসে কর্তন (টাকা)":"Monthly deduction (Tk)","টাকা":"Taka","➕ যোগ করুন":"➕ Add","এই মাসের ভেতরের তারিখ দিন।":"Pick a date within this month.","টাকার পরিমাণ লিখুন।":"Enter the amount.","মুছুন":"Delete","এই খরচটি মুছবেন?":"Delete this expense?","মোট":"Total","কী খেলেন (ইচ্ছা হলে)":"What did you eat (optional)","কী কিনলেন":"What did you buy","📊 মোট খরচ":"📊 Total","🍛 খাবার":"🍛 Meals","☕ ক্যান্টিন":"☕ Canteen","🛒 দোকান":"🛒 Shop","🏦 ফান্ড":"🏦 Fund","তারিখ লিখুন":"Enter date","এই তারিখে ছুটি আছে।":"There is leave on this date.","সাহায্য":"Help","🆘 সাহায্য":"🆘 Help","কী সমস্যা হচ্ছে লিখুন":"Describe the problem","📤 সাহায্য ফাইল পাঠান":"📤 Send help file","সাহায্য নম্বর: ":"Help number: ","📥 পাওয়া ফাইল খুলুন":"📥 Open a received file","ফাইলে আপনার হাজিরা ও ছুটির তথ্য যাবে। বেতন ও PIN যাবে না।":"The file carries your attendance and leave data. Salary and PINs are not included.","এই ফাইলটি সঠিক নয়।":"This file is not valid.","ফাইলটি ডাউনলোড হয়েছে। WhatsApp-এ পাঠিয়ে দিন।":"The file was downloaded. Send it on WhatsApp.","↩️ শেষ ঠিক করাটি ফিরিয়ে নিন":"↩️ Undo the last fix","আগের অবস্থায় ফিরে যাবেন?":"Go back to the previous state?","ব্যবহারকারীর তথ্য সাময়িকভাবে খুলবে। আপনার নিজের তথ্য বদলাবে না।":"The user's data will open temporarily. Your own data will not change.","📤 ঠিক করা ফাইল পাঠান":"📤 Send fixed file","✖ সাপোর্ট বন্ধ":"✖ Close support","🛠️ সাপোর্ট মোড":"🛠️ Support mode","ফাইলে কোনো পরিবর্তন নেই।":"The file has no changes.","এই পরিবর্তনগুলো বসাবেন?":"Apply these changes?","পরিবর্তন বসানো হয়েছে।":"Changes applied.",'✔ অ্যাপ্রুভ':'✔ Approve','📱 অন্য ফোন':'📱 Other phone','🔓 পূর্ণ নিয়ন্ত্রণ':'🔓 Full control','🗒️ ছুটির তালিকা':'🗒️ Leave list','🗓️ হাজিরা':'🗓️ Attendance','⏱️ ওভারটাইম':'⏱️ Overtime','➕ নতুন আবেদন':'➕ New application','⏳ অপেক্ষায়':'⏳ Pending','📊 সামারি':'📊 Summary','🧮 হিসাব':'🧮 Calculation','🎨 চেহারা':'🎨 Appearance','💾 ব্যাকআপ':'💾 Backup','অ্যাপ্রুভের অপেক্ষায় কোনো আবেদন নেই।':'No application is waiting for approval.','💰 বেতন':'💰 Salary','📋 ছুটি সামারি':'📋 Leave Summary','📋 ছুটির সামারি দেখুন':'📋 View Leave Summary','ছুটির সামারি':'Leave Summary','অনুমোদিত ওভারটাইম':'Approved overtime','এখনো কোনো অনুমোদিত হাজিরা নেই।':'No approved attendance yet.','হাফ ডে ক্যাজুয়াল লিভ':'Half-day casual leave','হাফ ডে সিক লিভ':'Half-day sick leave','হাফ ডে আর্ন লিভ':'Half-day earned leave','ছুটির আবেদন':'Leave application','ছুটির ধরন':'Leave type','➕ আবেদন করুন':'➕ Apply','অ্যাপ্রুভের অপেক্ষায়':'Waiting for approval','⏳ অ্যাপ্রুভের অপেক্ষায়':'⏳ Waiting for approval','অনুমোদনকারীর PIN':'Approver PIN','✔ অ্যাপ্রুভ করুন':'✔ Approve','আবেদন বাতিল':'Cancel application','✅ অনুমোদিত ছুটি':'✅ Approved leave','এখনো কোনো অনুমোদিত ছুটি নেই।':'No approved leave yet.','এই ছুটি বাতিল করবেন?':'Cancel this leave?','লাল':'Red','ফিরোজা':'Teal','আকাশি':'Sky blue','গাঢ় নীল':'Indigo','মেরুন':'Maroon','বাদামি':'Brown','সোনালি':'Gold','জলপাই':'Olive','ধূসর':'Grey','কালো':'Black','সূর্যাস্ত':'Sunset','সমুদ্র':'Ocean','বন':'Forest','ল্যাভেন্ডার':'Lavender','গোলাপ':'Rose','রংধনু':'Rainbow','বিন্দু নকশা':'Dots','দাগ নকশা':'Stripes','ওয়ালপেপার':'Wallpaper','সাদামাটা':'Plain','ডিউটি খাতা':'Duty Khata','হোম':'Home','মডিউল':'Modules','ওভারটাইম ও ছুটি':'Overtime & Leave','রিপোর্ট শেয়ার':'Share Report','সেটিংস ও ব্যাকআপ':'Settings & Backup','অন্য অ্যাপে শেয়ার করুন':'Share with another app','WhatsApp-এ পাঠান':'Send on WhatsApp','লিংক কপি করুন':'Copy link','কপি হয়েছে।':'Copied.','লেখায় চেপে ধরে কপি করুন।':'Press and hold the text to copy it.',
 'ডাটা ব্যাকআপ':'Data backup','ব্যাকআপ নিন':'Download backup','ব্যাকআপ ফিরিয়ে আনুন':'Restore backup','ব্যাকআপ ডাউনলোড হয়েছে।':'Backup downloaded.','ব্যাকআপ ফিরিয়ে আনা হয়েছে।':'Backup restored.','এই ফাইলটি সঠিক ব্যাকআপ নয়।':'This file is not a valid backup.','এখনকার সব ডাটা বদলে যাবে। চালিয়ে যাবেন?':'All current data will be replaced. Continue?','ফিরিয়ে আনতে আগে ফাইনাল অনুমোদনকারী মোড চালু করুন।':'Turn on final approver mode first to restore.',
 'বেতন দেখান':'Show salary','বেতন লুকান':'Hide salary','দেখান / লুকান':'Show / hide',
 'অন্য ফোন থেকে অ্যাপ্রুভ':'Approve from another phone','অ্যাপ্রুভের লিংক পাঠান':'Send approval link','অনুমোদন কোড এখানে পেস্ট করুন':'Paste the approval code here','কোড যাচাই করুন':'Check code',
@@ -246,7 +251,7 @@ function render(){
 
     if(!e.lv||isHalf(e.lv)){
       const g=el('div',null,'boxes');g.onclick=ev=>ev.stopPropagation();
-      const box=(label,type,val)=>{const l=el('label',label),n=el('input');n.type=type;n.value=val;n.disabled=!ready||locked();l.append(n);g.append(l);return n};
+      const box=(label,type,val)=>{const l=el('label',label),n=el('input');n.type=type;n.value=val;n.disabled=!ready||locked();n.readOnly=true;n.tabIndex=-1;l.append(n);g.append(l);return n};
       const tin=box('ইন সময়','time',e.in||''),tout=box('আউট সময়','time',e.out||''),o=box('OT (ঘণ্টা)','number',otOf(d,e));
       o.min=0;o.max=24;o.step=1;o.onfocus=()=>o.select();if(isHalf(e.lv))o.disabled=true;
       const put=()=>{const id=mid();data[id]={...data[id],[key(d)]:{...e}};save(id,data[id],true);totals()};
@@ -264,7 +269,7 @@ function render(){
     if(info){const sm=el('small',info);sm.dataset.raw='';b.append(sm)}
     const bg=e.color||(isHalf(e.lv)?'#ffe0b2':sn?S().spc||SPC:d.getDay()==S().off?'#f4cccc':'');
     if(/^#[0-9a-f]{6}$/i.test(bg)){const n=parseInt(bg.slice(1),16);b.style.background=bg;b.style.color=((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)>140?'#111':'#fff'}
-    b.onclick=()=>editDay(d,e);return b;
+    b.onclick=()=>{editKey=key(d);totals();if(getComputedStyle($('top2')).position=='static')scrollTo(0,0)};return b;
   }));
   totals();
 }
@@ -279,6 +284,16 @@ function otOf(d,e){
   return Math.max(0,Math.floor(h-(S().std??8)));
 }
 let shown=false;
+function askPin(done){
+  if(admin){done();return}
+  const pin=(data.pins||{}).final;
+  if(!pin){alert(tr('আগে “ফাইনাল অ্যাপ্রুভ” পেজে ফাইনাল PIN সেট করুন। তারপর বেতন দেখা যাবে।'));return}
+  const d=el('dialog'),l=el('label','ফাইনাল PIN দিন'),i=el('input'),er=el('div'),ok=el('button','খুলুন','go'),no=el('button','বাতিল');
+  i.type='password';i.autocomplete='off';l.append(i);er.setAttribute('role','alert');ok.type=no.type='button';
+  const go=()=>{if(hash(i.value.trim())===pin){d.close();done()}else{er.textContent='PIN ভুল হয়েছে।';i.value=''}};
+  ok.onclick=go;i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}};no.onclick=()=>d.close();d.onclose=()=>d.remove();
+  d.append(l,er,ok,no);document.body.append(d);d.showModal();
+}
 const taka=n=>shown?'৳ '+num(Math.round(n*100)/100):'৳ ••••';
 let page=0;
 function otSum(){const m=data[mid()]||{};return days().reduce((t,d)=>t+otOf(d,m[key(d)]||{}),0)}
@@ -312,7 +327,7 @@ function drawPay(){
   const s=S(),st=status(),box=el('div',null,'box');
   $('t2').lastElementChild.textContent=(st.first?'✔ ':'')+'ফার্স্ট অ্যাপ্রুভ';$('t3').lastElementChild.textContent=(st.final?'✔ ':'')+'ফাইনাল অ্যাপ্রুভ';
   box.append(el('h2','চূড়ান্ত বেতনের হিসাব'));
-  const eye=el('button',shown?'🙈 বেতন লুকান':'👁 বেতন দেখান');eye.type='button';eye.onclick=()=>{shown=!shown;drawPay()};box.append(eye);
+  const eye=el('button',shown?'🙈 বেতন লুকান':'👁 বেতন দেখান');eye.type='button';eye.onclick=()=>{if(shown){shown=false;drawPay()}else askPin(()=>{shown=true;drawPay()})};box.append(eye);
   const line=(l,v,c)=>{const r=el('div',null,'row'+(c?' '+c:''));r.append(el('span',l),el('span',v));box.append(r)};
   line('ফার্স্ট অ্যাপ্রুভ',st.first?'✔ '+when(st.first)+(st.first.who?' · '+st.first.who:'')+(st.first.by?' (ফাইনাল অনুমোদনকারী)':''):'বাকি','ap');
   line('ফাইনাল অ্যাপ্রুভ',st.final?'✔ '+when(st.final)+(st.final.who?' · '+st.final.who:''):'বাকি','ap');
@@ -414,20 +429,22 @@ function panel(text,copyLabel){
   if(navigator.share){const o=el('button','অন্য অ্যাপে শেয়ার করুন');o.type='button';o.onclick=()=>navigator.share({text}).catch(()=>{});box.insertBefore(o,c)}
   return box;
 }
+const appUrl=()=>location.protocol.startsWith('http')?location.origin+location.pathname:'https://fahimajmol.github.io/duty-khata/';
 function drawRemote(){
   if(page!=1&&page!=2)return;
   const role=page==1?'first':'final',st=status(),box=el('div',null,'box');box.dataset.sec='remote';
   if(st[role])return;
   box.append(el('h2','📱 অন্য ফোন থেকে অ্যাপ্রুভ'));
   const block=role=='final'&&!st.first?'আগে ফার্স্ট অ্যাপ্রুভ হতে হবে।':!(+S().pay>0)?'আগে “সেটিংস” থেকে মাসিক বেতন ও OT রেট দিন।':'';
-  if(block){box.append(el('div',block));$('appr').append(box);return}
+  if(block){box.append(el('div',block));
+    if(role=='final'&&!st.first){const g=el('button','ফার্স্ট অ্যাপ্রুভ পেজে যান','go');g.type='button';g.onclick=()=>enter(1);box.append(g)}
+    $('appr').append(box);return}
   const msg=el('div');msg.setAttribute('role','alert');
   const a=el('button','📤 অ্যাপ্রুভের লিংক পাঠান','go');a.type='button';a.disabled=!ready;
   a.onclick=()=>{
-    if(!location.protocol.startsWith('http')){msg.textContent='অনলাইন লিংক থেকে অ্যাপ খুললে পাঠানো যাবে।';return}
-    const m=data[mid()]||{};
+        const m=data[mid()]||{};
     const rows=days().map(d=>{const e=m[key(d)]||{};return [key(d),e.in||'',e.out||'',otOf(d,e),e.lv||'']}).filter(r=>r[1]||r[2]||r[3]||r[4]);
-    const url=location.origin+location.pathname+'#r='+pack({k:key(cur).slice(0,7),role,h:hash(stamp()),rows});
+    const url=appUrl()+'#r='+pack({k:key(cur).slice(0,7),role,h:hash(stamp()),rows});
     msg.replaceChildren(panel(url,'লিংক কপি করুন'));
   };
   const l=el('label','অনুমোদন কোড এখানে পেস্ট করুন'),i=el('input');i.type='text';i.autocomplete='off';l.append(i);
@@ -530,8 +547,11 @@ $('set').onclick=()=>{
   field('সাধারণ দিনে কত ঘণ্টার বেশি হলে OT',std,s.std??8);
   const pc=el('input');pc.type='color';field('বিশেষ দিনের রং',pc,s.spc||SPC);
   const money=(label,val)=>{const n=el('input');n.type='password';n.inputMode='decimal';n.autocomplete='off';field(label,n,val||'');
-    const x=el('button','👁 দেখান / লুকান');x.type='button';x.onclick=()=>{n.type=n.type=='password'?'text':'password'};n.parentNode.after(x);return n};
+    const x=el('button','👁 দেখান / লুকান');x.type='button';x.onclick=()=>{if(n.type=='text')n.type='password';else askPin(()=>{n.type='text'})};n.parentNode.after(x);return n};
   const pay=money('মাসিক বেতন (টাকা)',s.pay),rate=money('প্রতি ঘণ্টা OT রেট (টাকা)',s.rate),cut=money('কর্তন / অগ্রিম (প্রতি মাসে, না থাকলে খালি)',s.cut);
+  const number=(label,val)=>{const n=el('input');n.type='number';n.min=0;n.step='any';n.inputMode='decimal';field(label,n,val);return n};
+  const meal=number('প্রতি খাবারের দাম (টাকা)',s.meal??15),pfm=number('প্রতি মাসে প্রভিডেন্ট ফান্ড (টাকা)',s.pf??472),pfopen=number('ফান্ডে আগের জমা (টাকা, না থাকলে খালি)',s.pfopen||'');
+  $('body').append(el('div','হিসাব: গ্র্যান্ড সালারি = মোট বেতন − সাবসিডি ফুড − ক্যান্টিন − দোকান − প্রভিডেন্ট ফান্ড'));
   const ln=field('ভাষা / Language',select([['en','English'],['bn','বাংলা']]),s.lang||'en');ln.parentNode.dataset.raw='';
   const th=field('থিমের রং',select([['green','সবুজ'],['blue','নীল'],['purple','বেগুনি'],['orange','কমলা'],['pink','গোলাপি'],['red','লাল'],['teal','ফিরোজা'],['sky','আকাশি'],['indigo','গাঢ় নীল'],['maroon','মেরুন'],['brown','বাদামি'],['gold','সোনালি'],['olive','জলপাই'],['gray','ধূসর'],['black','কালো']]),s.th||'green');
   const wp=field('ওয়ালপেপার',select([['','সাদামাটা'],['sunset','সূর্যাস্ত'],['ocean','সমুদ্র'],['forest','বন'],['lavender','ল্যাভেন্ডার'],['rose','গোলাপ'],['aurora','রংধনু'],['dots','বিন্দু নকশা'],['stripes','দাগ নকশা']]),s.wp||'');
@@ -540,7 +560,7 @@ $('set').onclick=()=>{
     $('body').prepend(el('div','🔒 অফডে, OT ও বেতন শুধু ফাইনাল অনুমোদনকারী বদলাতে পারবেন।'))}
   addBackup();
   setTabs([ln,th,wp,mode]);
-  open('সেটিংস',()=>save('settings',{...s,v2:1,off:+off.value,std:std.value===''?8:+std.value,spc:pc.value,pay:+pay.value||0,rate:+rate.value||0,cut:+cut.value||0,th:th.value,wp:wp.value,mode:mode.value,lang:ln.value}));
+  open('সেটিংস',async()=>{await save('settings',{...s,v2:1,off:+off.value,std:std.value===''?8:+std.value,spc:pc.value,pay:+pay.value||0,rate:+rate.value||0,cut:+cut.value||0,th:th.value,wp:wp.value,mode:mode.value,lang:ln.value,meal:meal.value===''?15:+meal.value,pf:pfm.value===''?472:+pfm.value,pfopen:+pfopen.value||0});keepOldRates(s);render()});
 };
 function setTabs(look){
   const body=$('body'),groups=[['calc','🧮 হিসাব'],['look','🎨 চেহারা'],['bk','💾 ব্যাকআপ']];
@@ -560,13 +580,21 @@ function addBackup(){
   up.onclick=()=>{if(sup)return;if((data.pins||{}).final&&!admin){note.textContent='ফিরিয়ে আনতে আগে ফাইনাল অনুমোদনকারী মোড চালু করুন।';return}file.value='';file.click()};
   file.onchange=async()=>{
     let o;try{o=JSON.parse(await file.files[0].text());
-      const all=Object.entries(o);if(!all.length||!all.every(([k,v])=>/^(settings|pins|[mar]-\d{4}-\d{2})$/.test(k)&&v&&typeof v=='object'))throw 0
+      const all=Object.entries(o);if(!all.length||!all.every(([k,v])=>/^(settings|pins|[marx]-\d{4}-\d{2})$/.test(k)&&v&&typeof v=='object'))throw 0
     }catch(x){note.textContent='এই ফাইলটি সঠিক ব্যাকআপ নয়।';return}
     if(!confirm(tr('এখনকার সব ডাটা বদলে যাবে। চালিয়ে যাবেন?')))return;
     try{if(col)await Promise.all(Object.entries(o).map(([k,v])=>col.doc(k).set(v)));else localStorage.setItem('duty',JSON.stringify(o))}catch(x){note.textContent='এখানে সেভ করা যাচ্ছে না। অ্যাপের লিংক থেকে খুলুন।';return}
     data=o;$('dlg').close('x');render();$('msg').textContent='ব্যাকআপ ফিরিয়ে আনা হয়েছে।';if(document.body.classList.contains('home'))alert(tr('ব্যাকআপ ফিরিয়ে আনা হয়েছে।'));
   };
-  box.append(el('b','ডাটা ব্যাকআপ'),down,up,file,note);$('body').append(box);
+  const drive=el('button','☁️ Google Drive-এ রাখুন');drive.type='button';
+  drive.onclick=()=>{
+    const f=new File([JSON.stringify(data)],'duty-khata-backup-'+key(new Date())+'.txt',{type:'text/plain'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      note.textContent='তালিকা থেকে “Drive” বেছে নিয়ে সেভ করুন।';
+      navigator.share({files:[f]}).catch(x=>{if(x.name!='AbortError')note.textContent='শেয়ার করা যায়নি। অনলাইন লিংক থেকে অ্যাপ খুলে আবার চেষ্টা করুন।'})
+    }else note.textContent='শেয়ার করা যায়নি। অনলাইন লিংক থেকে অ্যাপ খুলে আবার চেষ্টা করুন।';
+  };
+  box.append(el('b','ডাটা ব্যাকআপ'),drive,down,up,file,note);$('body').append(box);
 }
 $('mon').onchange=$('yr').onchange=()=>{cur=new Date(+$('yr').value,+$('mon').value,1);render()};
 // ০ হাজিরা, ১ ফার্স্ট, ২ ফাইনাল, ৩ মোট হিসাব
@@ -580,7 +608,7 @@ function timeEditor(){
   const e=(data[mid()]||{})[editKey]||{},box=el('div',null,'box ted');
   const field_=(label,type,val,off)=>{const l=el('label',label),n=el('input');n.type=type;n.value=val;n.disabled=off;l.append(n);box.append(l);return n};
   const dt=field_('তারিখ লিখুন','date',editKey,false);dt.parentNode.className='wide';
-  dt.onchange=()=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(dt.value))return;const d=new Date(dt.value+'T00:00');
+  dt.onchange=()=>{if(!/^20\d{2}-\d{2}-\d{2}$/.test(dt.value))return;const d=new Date(dt.value+'T00:00');
     editKey=dt.value;cur=new Date(d.getFullYear(),d.getMonth()+(d.getDate()>25?1:0),1);render();
     const r=$('list').children[days().map(key).indexOf(editKey)];if(r)r.scrollIntoView({block:'center'})};
   ['ইন সময়','আউট সময়','OT (ঘণ্টা)'].forEach((label,n)=>{const x=ins[n];
@@ -599,7 +627,9 @@ function sections(){
   const one=q=>[...document.querySelectorAll(q)];
   const defs={1:[['ok','✔ অ্যাপ্রুভ','#appr [data-sec=ok]'],['remote','📱 অন্য ফোন','#appr [data-sec=remote]'],['full','🔓 পূর্ণ নিয়ন্ত্রণ','#appr [data-sec=full]'],['pay','💰 বেতন','#pay'],['sum','📋 ছুটি সামারি','#sum'],['lv','🗒️ ছুটির তালিকা','#leaves'],['att','🗓️ হাজিরা','#total,#report table']],
     3:[['pay','💰 বেতন','#pay'],['att','⏱️ ওভারটাইম','#total,#edit']],
-    5:[['form','➕ নতুন আবেদন','#edit>.lform'],['wait','⏳ অপেক্ষায়','#edit>[data-sec=wait]']],
+    5:[['form','➕ নতুন আবেদন','#edit>.lform'],['wait','⏳ অপেক্ষায়','#edit>[data-sec=wait]'],['bal','📒 ব্যালেন্স','#edit>[data-sec=bal]']],
+    7:[['xall','📊 মোট খরচ','#edit>[data-sec=xall]'],['cant','☕ ক্যান্টিন','#edit>[data-sec=cant]'],['shop','🛒 দোকান','#edit>[data-sec=shop]']],
+    8:[['gsum','📊 সামারি','#edit>[data-sec=gsum]'],['gfund','🏦 ফান্ড','#edit>[data-sec=gfund]']],
     6:[['sum','📊 সামারি','#edit>.counts'],['list','✅ অনুমোদিত ছুটি','#edit>[data-sec=list]']]};
   const list=(defs[page==2?1:page]||[]).map(([k,l,q])=>({k,l,els:one(q)})).filter(x=>x.els.length);
   if(list.length<2)return;
@@ -609,8 +639,8 @@ function sections(){
   list.forEach(x=>{const b=el('button',x.l);b.type='button';b.onclick=()=>{picked[page]=x.k;draw();scrollTo(0,0)};row.append(b)});
   st.append(row);draw();
 }
-const tab=n=>{page=n;const appr=n==1||n==2;
-  $('list').hidden=n!=0;$('nav').hidden=!(n==0||n==3||n==5||n==6);$('edit').hidden=!(n==3||n==5||n==6);
+const tab=n=>{shown=false;balView='all';page=n;delete picked[n];const appr=n==1||n==2;
+  $('list').hidden=n!=0;$('nav').hidden=!(n==0||n==3||n==5||n==6||n==7||n==8);$('edit').hidden=!(n==3||n==5||n==6||n==7||n==8);
   $('total').hidden=n==0||n>=5;$('report').hidden=!appr;$('pay').hidden=n==0||n>=5;$('appr').hidden=!appr;
   document.querySelectorAll('.off').forEach(e=>e.classList.remove('off'));render();totals();scrollTo(0,0)};
 const rid=()=>'r-'+key(cur).slice(0,7);
@@ -622,6 +652,53 @@ function approveLeave(k,who,at){
   delete r[k];save(id,{...data[id],[k]:e},true);save(rid(),r);
 }
 function pinOk(v){const p=data.pins||{},h=hash(v.trim());return h===p.first||h===p.final}
+const LQ=[['casual','সাধারণ ছুটি',10],['sick','অসুস্থ ছুটি',14],['earned','জমাকৃত ছুটি',0]];
+// দুই অ্যাপ্রুভ হওয়া মাসের ছুটিই ব্যালেন্স থেকে কাটে
+function paid(ym){
+  const f=(data['a-'+ym]||{}).final;if(!f)return false;
+  const keep=cur;cur=new Date(+ym.slice(0,4),+ym.slice(5)-1,1);let ok=false;
+  try{ok=JSON.stringify(JSON.parse(f.sig)[3])===JSON.stringify(JSON.parse(stamp())[3])}catch(x){}
+  cur=keep;return ok;
+}
+function leaveUse(year){
+  const keep=cur,used={casual:0,sick:0,earned:0},wait={casual:0,sick:0,earned:0};
+  const add=(o,l,k)=>{const t=tally([new Date(k+'T00:00')],{[k]:{lv:l}});LQ.forEach(([f])=>o[f]+=t[f])};
+  const months=new Set(Object.keys(data).filter(k=>/^[mr]-\d{4}-\d{2}$/.test(k)).map(k=>k.slice(2)));
+  months.forEach(ym=>{const done=paid(ym);
+    Object.entries(data['m-'+ym]||{}).forEach(([k,e])=>{if(e&&e.lv&&k.startsWith(year+'-'))add(done?used:wait,e.lv,k)});
+    Object.entries(data['r-'+ym]||{}).forEach(([k,q])=>{if(q&&q.lv&&k.startsWith(year+'-'))add(wait,q.lv,k)})});
+  cur=keep;return {used,wait};
+}
+let balView='all';
+function balanceBox(){
+  const year=cur.getFullYear(),q=S().lq||{},{used,wait}=leaveUse(year),box=el('div',null,'box');box.dataset.sec='bal';
+  const head=el('h2'),y=el('span',String(year));y.dataset.raw='';head.append(el('span','ছুটির ব্যালেন্স '),y);box.append(head);
+  const total=f=>+(q[f]??LQ.find(x=>x[0]==f)[2]),left=f=>total(f)-used[f],carried=+q.carried||0;
+  const code={casual:'CL',sick:'SL',earned:'EL'};
+  const row=el('div',null,'subs lqsubs'),body=el('div');
+  const line=(l,v,c)=>{const r=el('div',null,'row'+(c?' '+c:''));r.append(el('span',l),el('span',num(v)));body.append(r)};
+  const draw=()=>{
+    [...row.children].forEach(b=>b.setAttribute('aria-pressed',b.value==balView));body.replaceChildren();
+    if(balView=='all'){
+      [['ব্যালেন্স',left],['বছরে প্রাপ্য ছুটি',total]].forEach(([title,val])=>{
+        const d=el('div',null,'lq');d.append(el('b',title));
+        const t=el('div','CL- '+num(val('casual'))+',  SL- '+num(val('sick'))+',  EL- '+num(val('earned')));t.dataset.raw='';t.className='lqbig';
+        const c=el('div');const v=el('span',num(carried));v.dataset.raw='';c.append(el('span','আগের বছর থেকে আনা EL: '),v);d.append(t,c);body.append(d)});
+      body.append(el('small','ফার্স্ট ও ফাইনাল অ্যাপ্রুভ দুটোই হলে ছুটি ব্যালেন্স থেকে কাটে।'));
+    }else if(balView=='edit'){
+      const inputs={};
+      [...LQ.map(([f,name])=>[f,name,total(f)]),['carried','আগের বছর থেকে আনা EL (প্রাপ্যের মধ্যে ধরা)',carried]].forEach(([f,name,v])=>{const l=el('label',name),n=el('input');n.type='number';n.min=0;n.step='any';n.value=v;l.append(n);body.append(l);inputs[f]=n});
+      const b=el('button','সেভ করুন','go');b.type='button';b.disabled=!ready;
+      b.onclick=()=>{const o={};for(const f in inputs){const v=+inputs[f].value;if(inputs[f].value===''||!(v>=0))return;o[f]=v}save('settings',{...S(),lq:o},true);balView='all';totals()};
+      body.append(b);
+    }else{
+      const f=balView;body.append(el('b',LQ.find(x=>x[0]==f)[1]));
+      line('বছরে মোট',total(f));line('কাটানো হয়েছে',used[f]);if(wait[f])line('অ্যাপ্রুভের অপেক্ষায়',wait[f]);if(f=='earned')line('আগের বছর থেকে আনা',carried);line('বাকি আছে',left(f),'net');
+    }
+  };
+  [['all','📋 সারাংশ'],...LQ.map(([f])=>[f,code[f]]),['edit','✏️ পরিবর্তন']].forEach(([v,l])=>{const b=el('button',l);b.type='button';b.value=v;b.onclick=()=>{balView=v;draw()};row.append(b)});
+  box.append(row,body);draw();return box;
+}
 function drawLeave(m){
   const out=[],off_=!ready||locked(),pins=data.pins||{},hasPin=!!(pins.first||pins.final);
   const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.disabled=off_;b.onclick=fn;return b};
@@ -639,8 +716,7 @@ function drawLeave(m){
     if(hasPin){const l=el('label','অনুমোদনকারীর PIN'),i=el('input');i.type='password';i.inputMode='numeric';i.autocomplete='off';l.append(i);
       box.append(l,btn('✔ অ্যাপ্রুভ করুন',()=>{if(pinOk(i.value))approveLeave(k);else note.textContent='PIN ভুল।'},'go'))}
     box.append(btn('📤 অ্যাপ্রুভের লিংক পাঠান',()=>{
-      if(!location.protocol.startsWith('http')){note.textContent='অনলাইন লিংক থেকে অ্যাপ খুললে পাঠানো যাবে।';return}
-      note.replaceChildren(panel(location.origin+location.pathname+'#l='+pack({k,lv:q.lv,req:q.at}),'লিংক কপি করুন'))}));
+            note.replaceChildren(panel(appUrl()+'#l='+pack({k,lv:q.lv,req:q.at}),'লিংক কপি করুন'))}));
     const cl=el('label','অনুমোদন কোড এখানে পেস্ট করুন'),ci=el('input');ci.type='text';ci.autocomplete='off';cl.append(ci);
     box.append(cl,btn('কোড যাচাই করুন',()=>{let o;try{o=unpack(ci.value.trim().split(/\s+/).pop())}catch(x){}
       if(!o||o.k!==k||o.lv!==q.lv||o.req!==q.at||!o.at){note.textContent='কোডটি সঠিক নয়।';return}approveLeave(k,String(o.who||''),o.at)}),
@@ -679,11 +755,75 @@ function reviewLeave(){
     msg.replaceChildren(el('div','নিচের কোডটি আবেদনকারীকে ফেরত দিন:'),panel(pack({k:o.k,lv:o.lv,req:o.req,who:n.value.trim(),at:Date.now()}),'কোড কপি করুন'))};
   box.append(l,b,msg);view.append(box);
 }
+const xid=()=>'x-'+key(cur).slice(0,7);
+const tk=n=>'৳ '+num(Math.round(n*100)/100);
+function expense(m){
+  const x=data[xid()]||{},list=Array.isArray(x.list)?x.list:[],rate=+(x.rate??S().meal??15),pf=+(x.pf??S().pf??472);
+  const meals=days().filter(d=>{const e=m[key(d)]||{};return e.in&&!(e.lv&&!isHalf(e.lv))&&!(e.in=='00:00'&&e.out=='00:00')}).length;
+  const sum=t=>list.filter(i=>i.t==t).reduce((a,i)=>a+(+i.a||0),0);
+  const o={x,list,rate,pf,meals,sum,meal:meals*rate,cant:sum('cant'),shop:sum('shop')};o.paid=paid(key(cur).slice(0,7));o.total=o.meal+o.cant+o.shop+(o.paid?pf:0);return o;
+}
+const nowYm=()=>key(new Date(now.getFullYear(),now.getMonth()+(now.getDate()>25?1:0),1)).slice(0,7);
+function fund(upto){
+  const years={};let total=+S().pfopen||0;
+  Object.keys(data).filter(k=>/^m-\d{4}-\d{2}$/.test(k)&&k.slice(2)<=upto&&paid(k.slice(2))&&Object.values(data[k]).some(e=>e&&e.in&&e.in!='00:00')).sort().forEach(k=>{
+    const ym=k.slice(2),v=+((data['x-'+ym]||{}).pf??S().pf??472);years[ym.slice(0,4)]=(years[ym.slice(0,4)]||0)+v;total+=v});
+  return {years,total,open:+S().pfopen||0};
+}
+// দাম বদলালে আগের মাসগুলোর হিসাব যেন না বদলায়
+function keepOldRates(old){
+  const t=nowYm();
+  new Set(Object.keys(data).filter(k=>/^[mx]-\d{4}-\d{2}$/.test(k)).map(k=>k.slice(2))).forEach(ym=>{
+    const x={...data['x-'+ym]};let ch=false;
+    [['rate','meal',15],['pf','pf',472]].forEach(([f,sk,d])=>{if(+(S()[sk]??d)===+(old[sk]??d))return;
+      if(ym<t){if(x[f]===undefined){x[f]=+(old[sk]??d);ch=true}}else if(x[f]!==undefined){delete x[f];ch=true}});
+    if(ch)save('x-'+ym,x,true)});
+}
+function drawGrand(m){
+  const e=expense(m),s=S(),f=fund(key(cur).slice(0,7));
+  const box=(sec,title)=>{const b=el('div',null,'box');b.dataset.sec=sec;b.append(el('h2',title));return b};
+  const line=(b,l,v,c)=>{const r=el('div',null,'row'+(c?' '+c:''));r.append(el('span',l),el('span',v));b.append(r)};
+  const a=box('gsum','গ্র্যান্ড সালারি');
+  if(!(+s.pay>0))a.append(el('div','“সেটিংস” থেকে মাসিক বেতন ও OT রেট দিন।'));
+  else if(!status().final)a.append(el('div','দুজন অ্যাপ্রুভ করলে গ্র্যান্ড সালারি এখানে দেখা যাবে।'));
+  else{const total=+s.pay+otSum()*(+s.rate||0)-(+s.cut||0);
+    line(a,'মোট বেতন',tk(total));line(a,'সাবসিডি ফুড','− '+tk(e.meal));line(a,'ক্যান্টিন বিল','− '+tk(e.cant));line(a,'কোম্পানির দোকান','− '+tk(e.shop));line(a,'প্রভিডেন্ট ফান্ড','− '+tk(e.pf));
+    line(a,'গ্র্যান্ড সালারি',(total<e.total?'− ':'')+tk(Math.abs(total-e.total)),'net')}
+  const b=box('gfund','প্রভিডেন্ট ফান্ডে মোট জমা');
+  if(f.open)line(b,'আগের জমা',tk(f.open));
+  Object.entries(f.years).forEach(([y,v])=>{const r=el('div',null,'row'),k=el('span',y),val=el('span',tk(v));k.dataset.raw='';r.append(k,val);b.append(r)});
+  line(b,'মোট জমা',tk(f.total),'net');
+  $('edit').replaceChildren(a,b);
+}
+function drawCost(m){
+  const {x,list,rate,pf,meals,sum,meal,cant,shop,total,paid:due}=expense(m);
+  const box=(sec,title)=>{const b=el('div',null,'box');b.dataset.sec=sec;b.append(el('h2',title));return b};
+  const line=(b,l,v,c)=>{const r=el('div',null,'row'+(c?' '+c:''));r.append(el('span',l),el('span',v));b.append(r)};
+  const input=(b,label,type,val)=>{const l=el('label',label),n=el('input');n.type=type;n.value=val;if(type=='number'){n.min=0;n.step='any';n.inputMode='decimal'}l.append(n);b.append(l);return n};
+  const button=(b,text,fn,cls)=>{const n=el('button',text,cls);n.type='button';n.disabled=!ready;n.onclick=fn;b.append(n)};
+  const put=o=>{save(xid(),{...x,...o},true);totals()};
+  const all=box('xall','এই মাসের মোট খরচ');
+  line(all,'ডিউটির দিন',num(meals));line(all,'সাবসিডি ফুড',tk(meal));line(all,'ক্যান্টিন বিল',tk(cant));line(all,'কোম্পানির দোকান',tk(shop));line(all,due?'প্রভিডেন্ট ফান্ড':'প্রভিডেন্ট ফান্ড (ফাইনাল অ্যাপ্রুভে কাটবে)',due?tk(pf):'বাকি');
+  line(all,'মোট খরচ',tk(total),'net');
+  const book=(t,title,what)=>{const b=box(t,title),ds=days().map(key),today=key(now);
+    const dt=input(b,'তারিখ','date',ds.includes(today)?today:ds[0]);dt.min=ds[0];dt.max=ds.at(-1);
+    const nm=input(b,what,'text','');nm.maxLength=60;const am=input(b,'টাকা','number','');
+    button(b,'➕ যোগ করুন',()=>{const a=+am.value;if(!ds.includes(dt.value)){alert(tr('এই মাসের ভেতরের তারিখ দিন।'));return}if(!(a>0)){alert(tr('টাকার পরিমাণ লিখুন।'));return}
+      put({list:[...list,{t,d:dt.value,n:nm.value.trim(),a}]})},'go');
+    const mine=list.filter(i=>i.t==t).sort((p,q)=>String(p.d).localeCompare(String(q.d)));
+    mine.forEach(i=>{const r=el('div',null,'xrow'),info=el('div');const small=el('small',i.n||'');small.dataset.raw='';info.append(el('b',dayName(i.d)),small);
+      const del=el('button','✖');del.type='button';del.setAttribute('aria-label','মুছুন');del.onclick=()=>{if(confirm(tr('এই খরচটি মুছবেন?')))put({list:list.filter(j=>j!==i)})};
+      r.append(info,el('span',tk(+i.a||0)),del);b.append(r)});
+    return b};
+  $('edit').replaceChildren(all,book('cant','ক্যান্টিন বিল','কী খেলেন (ইচ্ছা হলে)'),book('shop','কোম্পানির দোকান','কী কিনলেন'));
+}
 function drawEdit(){
-  if(page!=3&&page!=5&&page!=6){$('edit').replaceChildren();return}
+  if(page!=3&&page!=5&&page!=6&&page!=7&&page!=8){$('edit').replaceChildren();return}
   const m=data[mid()]||{},off_=!ready||locked(),out=[];
-  if(page==5){drawLeave(m);return}
+  if(page==5){drawLeave(m);$('edit').append(balanceBox());return}
   if(page==6){drawRecord(m);return}
+  if(page==7){drawCost(m);return}
+  if(page==8){drawGrand(m);return}
   const okd=(data[aid()]||{}).ok||(status().final?snap():{}),cur_=snap();
   let sum=0;
   days().forEach(d=>{const k=key(d),v=cur_[k];if(!v||JSON.stringify(okd[k])!==JSON.stringify(v))return;
@@ -703,7 +843,7 @@ function show(n){
 }
 function enter(n){history.pushState({s:n,n:depth()+1},'');show(n);scrollTo(0,0)}
 function home(){document.body.classList.add('home');document.body.classList.remove('sharing');tab(3);scrollTo(0,0)}
-$('t1').onclick=()=>enter(0);$('t2').onclick=()=>enter(1);$('t3').onclick=()=>enter(2);$('t4').onclick=()=>enter(3);$('t5').onclick=()=>enter(5);$('t6').onclick=()=>enter(6);
+$('t1').onclick=()=>enter(0);$('t2').onclick=()=>enter(1);$('t3').onclick=()=>enter(2);$('t4').onclick=()=>enter(3);$('t5').onclick=()=>enter(5);$('t7').onclick=()=>enter(7);$('t8').onclick=()=>enter(8);$('t6').onclick=()=>enter(6);
 $('back').onclick=()=>history.back();
 $('homebtn').onclick=()=>history.go(-(depth()||1));
 addEventListener('popstate',()=>{
@@ -713,40 +853,41 @@ addEventListener('popstate',()=>{
 $('dlg').addEventListener('close',()=>{if(history.state&&history.state.d)history.back()});
 let sup=null;
 const clone=o=>JSON.parse(JSON.stringify(o));
-function sendFile(obj,name,note){
-  const text=JSON.stringify(obj),file=new File([text],name,{type:'text/plain'});
-  const download=()=>{const a=el('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();note.textContent='ফাইলটি ডাউনলোড হয়েছে। WhatsApp-এ পাঠিয়ে দিন।'};
-  if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(x=>{if(x.name!='AbortError')download()});else download();
+function codeBox(obj){
+  const text=JSON.stringify(obj),box=el('div'),p=panel(text,'কোড কপি করুন');
+  const long_=encodeURIComponent(text).length>6000;if(long_)p.querySelector('a').remove();
+  box.append(el('div','“কোড কপি করুন” চেপে WhatsApp-এ পেস্ট করে পাঠিয়ে দিন।'),p);return box;
 }
 function helpView(){
-  const box=$('sharebox'),note=el('div'),file=el('input');note.setAttribute('role','alert');file.type='file';file.hidden=true;
+  const box=$('sharebox'),note=el('div'),out=el('div'),num_=el('div');note.setAttribute('role','alert');
   const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
-  const l=el('label','কী সমস্যা হচ্ছে লিখুন'),t=el('textarea');t.rows=3;t.style.width='100%';l.append(t);
-  const send=btn('📤 সাহায্য ফাইল পাঠান',()=>{
-    const d=clone(data);delete d.pins;if(d.settings){delete d.settings.pay;delete d.settings.rate;delete d.settings.cut}
+  const area=(label,rows)=>{const l=el('label',label),t=el('textarea');t.rows=rows;t.style.width='100%';l.append(t);return [l,t]};
+  const [l,t]=area('কী সমস্যা হচ্ছে লিখুন',3),[gl,got]=area('পাওয়া কোড এখানে পেস্ট করুন',3);
+  const send=btn('📤 সাহায্য কোড তৈরি করুন',()=>{
+    const d=clone(data);delete d.pins;Object.keys(d).forEach(k=>{if(k.startsWith('x-'))delete d[k]});if(d.settings){delete d.settings.meal;delete d.settings.pf;delete d.settings.pfopen;delete d.settings.pay;delete d.settings.rate;delete d.settings.cut}
     const no=String(Math.floor(100000+Math.random()*900000));
-    sendFile({dk:'help',no,note:t.value,data:d},'duty-khata-help-'+no+'.txt',note);
-    const n=el('b',no);n.dataset.raw='';num_.replaceChildren(el('span','সাহায্য নম্বর: '),n)},'go');
-  const num_=el('div');
-  const open_=btn('📥 পাওয়া ফাইল খুলুন',()=>{file.value='';file.click()});
-  file.onchange=async()=>{
-    try{const o=JSON.parse(await file.files[0].text());
-      const good=d=>d&&typeof d=='object'&&Object.entries(d).every(([k,v])=>/^(settings|pins|[mar]-\d{4}-\d{2})$/.test(k)&&v&&typeof v=='object');
-      if(o.dk=='help'&&good(o.data))startSupport(o);else if(o.dk=='fix'&&good(o.data)&&good(o.base))applyFix(o,note);else throw 0
-    }catch(x){note.textContent='এই ফাইলটি সঠিক নয়।'}};
-  box.replaceChildren(el('h2','🆘 সাহায্য'),el('div','ফাইলে আপনার হাজিরা ও ছুটির তথ্য যাবে। বেতন ও PIN যাবে না।'),l,send,num_,open_,file,note);
+    const n=el('b',no);n.dataset.raw='';num_.replaceChildren(el('span','সাহায্য নম্বর: '),n);
+    out.replaceChildren(codeBox({dk:'help',no,note:t.value,data:d}))},'go');
+  const open_=btn('📥 কোড খুলুন',()=>{
+    try{const v=got.value,o=JSON.parse(v.slice(v.indexOf('{'),v.lastIndexOf('}')+1));
+      const good=d=>d&&typeof d=='object'&&Object.entries(d).every(([k,v])=>/^(settings|pins|[marx]-\d{4}-\d{2})$/.test(k)&&v&&typeof v=='object');
+      note.textContent='';
+      if(o.dk=='help'&&good(o.data))startSupport(o,note);else if(o.dk=='fix'&&good(o.data)&&good(o.base))applyFix(o,note);else throw 0
+    }catch(x){note.textContent='কোডটি সঠিক নয় বা পুরোটা কপি হয়নি।'}});
+  box.replaceChildren(el('h2','🆘 সাহায্য'),el('div','কোডে আপনার হাজিরা ও ছুটির তথ্য যাবে। বেতন ও PIN যাবে না।'),l,send,num_,out,gl,open_,note);
   let prev=null;try{prev=JSON.parse(localStorage.getItem('duty-prev'))}catch(x){}
   if(prev)box.append(btn('↩️ শেষ ঠিক করাটি ফিরিয়ে নিন',()=>{
     if(!confirm(tr('আগের অবস্থায় ফিরে যাবেন?')))return;
     Object.entries(prev).forEach(([k,v])=>save(k,v,true));localStorage.removeItem('duty-prev');render();helpView()}));
 }
-function startSupport(o){
-  if(!confirm(tr('ব্যবহারকারীর তথ্য সাময়িকভাবে খুলবে। আপনার নিজের তথ্য বদলাবে না।')))return;
+function startSupport(o,alertBox){
+  if(!Object.keys(o.data).some(k=>/^[mr]-/.test(k)&&Object.keys(o.data[k]).length)){alertBox.textContent='এই কোডে কোনো হাজিরা বা ছুটির তথ্য নেই। যার ফোনে সমস্যা, তাঁর ফোনে কোড তৈরি করতে হবে।';return}
+  if(!confirm(tr('অন্যের তথ্য খুলে ঠিক করতে OK চাপুন। আপনার নিজের তথ্য বদলাবে না।')))return;
   sup={no:String(o.no||''),base:clone(o.data)};col=null;data=clone(o.data);admin=true;
   const bar=el('div');bar.id='supbar';
   const who=el('div',sup.no+(o.note?' · '+String(o.note).slice(0,200):''));who.dataset.raw='';
-  const note=el('div');note.setAttribute('role','alert');
-  const b1=el('button','📤 ঠিক করা ফাইল পাঠান');b1.type='button';b1.onclick=()=>sendFile({dk:'fix',no:sup.no,base:sup.base,data},'duty-khata-fix-'+(sup.no.replace(/\D/g,'')||'0')+'.txt',note);
+  const note=el('div');
+  const b1=el('button','📤 ঠিক করা কোড তৈরি করুন');b1.type='button';b1.onclick=()=>note.replaceChildren(codeBox({dk:'fix',no:sup.no,base:sup.base,data}));
   const b2=el('button','✖ সাপোর্ট বন্ধ');b2.type='button';b2.onclick=()=>location.reload();
   bar.append(el('b','🛠️ সাপোর্ট মোড'),who,b1,b2,note);document.body.append(bar);document.body.style.paddingBottom='200px';
   render();history.back();
